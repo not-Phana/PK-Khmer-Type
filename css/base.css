@@ -10343,9 +10343,9 @@ a.pk-cc-handle:hover {
   width: 100%;
   font-size: 0.76rem;
   line-height: 1.4;
-  color: #ffd166;
-  background: rgba(255, 209, 102, 0.08);
-  border: 1px solid rgba(255, 209, 102, 0.2);
+  color: var(--gold-bright);
+  background: var(--accent-soft, rgba(255, 209, 102, 0.08));
+  border: 1px solid color-mix(in srgb, var(--accent-border, var(--gold-bright)) 35%, transparent);
   border-radius: var(--radius, 6px);
   padding: 5px 12px;
   margin-top: 3px;

@@ -195,3 +195,20 @@ test('Focus Mode 1.11: Keyboard keeps balanced width and height proportions', ()
   assert.ok(baseCss.includes('height: 48px !important;'), 'Focus mode keys should use a balanced 48px height');
   assert.ok(baseCss.includes('width: max-content !important;') && baseCss.includes('html.focus-mode .top-actions-group[aria-label="Preferences and Account"]'), 'Focus mode .top-actions must shrink-wrap around visible controls without ghost bar');
 });
+
+test('Adaptive & Lesson Theme Parity 1.12: Adaptive panel, inner HUDs, and char rows bind to active theme tokens without navy leaks', () => {
+  const lessonsCss = fs.readFileSync(path.resolve('css/lessons.css'), 'utf8');
+  const typingCss = fs.readFileSync(path.resolve('css/typing.css'), 'utf8');
+  const baseCss = fs.readFileSync(path.resolve('css/base.css'), 'utf8');
+
+  assert.ok(!lessonsCss.includes('#101428') && !lessonsCss.includes('#0a0d1a'), 'lessons.css must not hardcode navy #101428/#0a0d1a in adaptive panel');
+  const adaptivePanelBlock = lessonsCss.match(/\.adaptive-panel\s*\{[^}]*\}/);
+  assert.ok(adaptivePanelBlock && adaptivePanelBlock[0].includes('var(--stone-2') && adaptivePanelBlock[0].includes('var(--stone-1'), '.adaptive-panel must bind to --stone-2/--stone-1');
+  const charRowBlock = lessonsCss.match(/\.lesson-char-row\s*\{[^}]*\}/);
+  assert.ok(charRowBlock && charRowBlock[0].includes('var(--stone-1') && charRowBlock[0].includes('var(--stone-edge'), '.lesson-char-row must bind to --stone-1/--stone-edge');
+  const stageBadgeBlock = lessonsCss.match(/\.adaptive-stage-badge\s*\{[^}]*\}/);
+  assert.ok(stageBadgeBlock && stageBadgeBlock[0].includes('var(--gold-bright') && stageBadgeBlock[0].includes('var(--accent-soft'), '.adaptive-stage-badge must bind to active accent tokens');
+  assert.ok(typingCss.includes('background:var(--stone-2, #121214);'), '.board-wrap must bind to --stone-2');
+  const afhExpBlock = baseCss.match(/\.afh-explanation\s*\{[^}]*\}/);
+  assert.ok(afhExpBlock && afhExpBlock[0].includes('var(--gold-bright') && afhExpBlock[0].includes('var(--accent-soft'), '.afh-explanation must bind to active accent tokens');
+});
