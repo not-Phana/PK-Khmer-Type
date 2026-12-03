@@ -1281,11 +1281,12 @@ function initCurriculumFromBundle(){
 
 async function loadAllCurricula(){
   try {
+    const basePrefix = (typeof window !== "undefined" && window.__IS_REI_SUBDIR__) ? "../" : "";
     const fetchCurriculum = async (layout) => {
       const [lvRes, lsRes, exRes] = await Promise.all([
-        fetch(`data/curriculum/${layout}/levels.json`).catch(()=>null),
-        fetch(`data/curriculum/${layout}/lessons.json`).catch(()=>null),
-        fetch(`data/curriculum/${layout}/exercises.json`).catch(()=>null)
+        fetch(`${basePrefix}data/curriculum/${layout}/levels.json`).catch(()=>null),
+        fetch(`${basePrefix}data/curriculum/${layout}/lessons.json`).catch(()=>null),
+        fetch(`${basePrefix}data/curriculum/${layout}/exercises.json`).catch(()=>null)
       ]);
       if(lvRes && lvRes.ok && lsRes && lsRes.ok && exRes && exRes.ok){
         const [levels, lessons, exercises] = await Promise.all([
@@ -2304,18 +2305,25 @@ function renderLessonStrip(){
       const bonusTag = isBonusCard ? `<span class="lesson-card-bonus-tag">${pkIcon('award', 10)} <span>BONUS</span></span>` : '';
       const numLabel = isBonusCard ? `B${String((def.bonusIndex !== undefined ? def.bonusIndex + 1 : def.order) || 1).padStart(2,'0')}` : String(idx+1).padStart(2,'0');
 
+      const subText = (def.subtitle || '').trim();
+      const titleText = (def.title || '').trim();
+      const showSub = subText && subText.toLowerCase() !== titleText.toLowerCase();
+      const subHtml = showSub ? `<div class="lesson-card-sub">${def.subtitle}</div>` : '';
+
       card.innerHTML = `
-        <div class="lesson-card-num">${numLabel}</div>
-        <div class="lesson-card-info">
-          <div class="lesson-card-head">
-            <span class="lesson-card-title">${def.title}</span>
-            <span class="lesson-card-type type-${def.type}">${def.type}</span>
+        <div class="lesson-card-top">
+          <div class="lesson-card-num">${numLabel}</div>
+          <div class="lesson-card-meta">
             ${bonusTag}
+            <span class="lesson-card-type type-${def.type}">${def.type}</span>
             ${statusHtml}
           </div>
-          <div class="lesson-card-sub">${def.subtitle}</div>
-          ${examplesHtml}
         </div>
+        <div class="lesson-card-body">
+          <div class="lesson-card-title">${def.title}</div>
+          ${subHtml}
+        </div>
+        ${examplesHtml}
       `;
       listEl.appendChild(card);
     });
@@ -2422,17 +2430,24 @@ function renderLessonStrip(){
         const layoutTag = cl.targetLayout ? cl.targetLayout.toUpperCase() : 'STANDARD';
         const previewText = cl.content ? cl.content.slice(0, 32) + (cl.content.length > 32 ? '…' : '') : '';
 
+        const cTitle = (cl.title || 'Untitled Lesson').trim();
+        const cSub = (cl.description || '').trim();
+        const showCustomSub = cSub && cSub.toLowerCase() !== cTitle.toLowerCase();
+        const customSubHtml = showCustomSub ? `<div class="lesson-card-sub">${escapeHtml(cSub)}</div>` : '';
+
         card.innerHTML = `
-          <div class="lesson-card-num">C${String(cIdx + 1).padStart(2, '0')}</div>
-          <div class="lesson-card-info">
-            <div class="lesson-card-head">
-              <span class="lesson-card-title">${escapeHtml(cl.title || 'Untitled Lesson')}</span>
+          <div class="lesson-card-top">
+            <div class="lesson-card-num">C${String(cIdx + 1).padStart(2, '0')}</div>
+            <div class="lesson-card-meta">
               <span class="lesson-card-type type-custom">${escapeHtml(layoutTag)}</span>
               ${statusHtml}
             </div>
-            <div class="lesson-card-sub">${escapeHtml(cl.description || previewText)}</div>
-            ${previewText ? `<div class="lesson-card-examples"><span class="lce-lbl">${isKm ? 'អត្ថបទ៖' : 'Text:'}</span> <span class="lce-chip">${escapeHtml(previewText)}</span></div>` : ''}
           </div>
+          <div class="lesson-card-body">
+            <div class="lesson-card-title">${escapeHtml(cTitle)}</div>
+            ${customSubHtml}
+          </div>
+          ${previewText ? `<div class="lesson-card-examples"><span class="lce-lbl">${isKm ? 'អត្ថបទ៖' : 'Text:'}</span> <span class="lce-chip">${escapeHtml(previewText)}</span></div>` : ''}
         `;
         craftList.appendChild(card);
       });

@@ -1,0 +1,19 @@
+[package]
+name = "pk-khmer-type-desktop"
+version = "2.4.0"
+edition = "2021"
+authors = ["Phanna Kurosaki"]
+description = "PK Khmer Type Studio Pro — Native Tauri v2 Desktop Runtime"
+
+[lib]
+name = "pk_khmer_type_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+pk-khmer-core = { path = "../crates/pk-khmer-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }

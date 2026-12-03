@@ -388,7 +388,8 @@
   function registerServiceWorker() {
     if (typeof window !== "undefined" && "serviceWorker" in navigator && window.location.protocol !== "file:") {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("sw.js").then(function (_reg) {
+        var swPath = window.__IS_REI_SUBDIR__ ? "../sw.js" : "sw.js";
+        navigator.serviceWorker.register(swPath).then(function (_reg) {
           // SW registered successfully
         }).catch(function (err) {
           console.warn("[PKOfflineBridge] Service worker registration notice:", err);

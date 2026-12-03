@@ -225,7 +225,7 @@ function ensureUpgradedSettingsModalDOM() {
         <div class="settings-row wallpaper-settings-row" data-search="custom wallpaper background image photo url upload"><div class="settings-row-info"><div class="settings-row-title-line"><span class="settings-row-name">Custom Background Wallpaper</span><span class="settings-row-km">រូបភាពផ្ទៃក្រោយ</span></div><div class="settings-row-desc">Upload local artwork or add a custom image URL with live HUD preview &amp; curated studio themes.</div><div class="active-wallpaper-chip" id="activeWallpaperChip" style="display:none;"><div class="active-wallpaper-thumb" id="activeWallpaperThumb"></div><div class="active-wallpaper-meta"><span class="active-wallpaper-status"><span class="active-wallpaper-dot"></span> Active Wallpaper</span><span class="active-wallpaper-label" id="activeWallpaperLabel">Custom Backdrop</span></div></div></div><div class="settings-row-control"><div class="wallpaper-actions"><input type="file" id="wallpaperFileInput" accept="image/*" style="display:none;"><button type="button" class="wallpaper-btn" id="uploadWallpaperBtn" title="Choose local image file">Upload Image</button><button type="button" class="wallpaper-btn wallpaper-btn-highlight" id="urlWallpaperBtn" title="Open Custom Wallpaper Studio &amp; URL Gallery"><svg class="pk-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Add via URL / Gallery</button><button type="button" class="wallpaper-btn danger" id="removeWallpaperBtn" style="display:none;" title="Remove custom wallpaper">Remove</button></div></div></div>
         <div class="settings-row wallpaper-dim-row" id="wallpaperDimControl" style="display:none;" data-search="wallpaper dimming brightness dark"><div class="settings-row-info"><div class="settings-row-title-line"><span class="settings-row-name">Wallpaper Dimming</span></div><div class="settings-row-desc">Darken the custom wallpaper so the keyboard stays crisp.</div></div><div class="settings-row-control"><div class="settings-slider-wrap"><input type="range" id="wallpaperDimSlider" min="15" max="90" value="65"><span class="settings-slider-badge" id="wallpaperDimValue">65%</span></div></div></div>
         <div class="settings-row" data-search="wallpaper blur glass backdrop"><div class="settings-row-info"><div class="settings-row-title-line"><span class="settings-row-name">Backdrop Glass Blur</span><span class="settings-row-km">កម្រិតព្រាលផ្ទៃក្រោយ</span></div><div class="settings-row-desc">Apply soft optical depth-of-field blur to custom wallpapers.</div></div><div class="settings-row-control"><div class="settings-slider-wrap"><input type="range" id="wallpaperBlurSlider" min="0" max="24" value="0"><span class="settings-slider-badge" id="wallpaperBlurValue">0px</span></div></div></div>
-        <div class="settings-row" data-search="border radius corner curve rounded sharp rounded corners curvature 0px 6px 9px 14px 20px"><div class="settings-row-info"><div class="settings-row-title-line"><span class="settings-row-name">Interface Corner Radius</span><span class="settings-row-km">កម្រិតកោងជ្រុង</span></div><div class="settings-row-desc">Customize the border radius across all cards, sidebars, search bars, and buttons.</div></div><div class="settings-row-control"><div class="settings-slider-wrap"><input type="range" id="borderRadiusSlider" min="0" max="32" value="9" step="1" aria-label="Interface Corner Radius"><span class="settings-slider-badge" id="borderRadiusValue">9px</span></div><div class="settings-choice radius-choice" id="radiusPresetChoice" style="margin-top:8px;"><button type="button" data-radius="0" title="Sharp 90-degree square corners">0px</button><button type="button" data-radius="6" title="Sleek IDE / Antigravity subtle curve">6px</button><button type="button" data-radius="9" class="active" title="Default modern rounded curve">9px</button><button type="button" data-radius="14" title="Smooth organic curve">14px</button><button type="button" data-radius="20" title="Pill capsule shape">20px</button></div><div class="radius-live-preview" id="radiusLivePreview"><span class="radius-live-label">Live Preview</span><span class="radius-live-badge" id="radiusLiveBadge">9px</span></div></div></div>
+        <div class="settings-row" data-search="border radius corner curve rounded sharp rounded corners curvature 0px 4px 6px 8px"><div class="settings-row-info"><div class="settings-row-title-line"><span class="settings-row-name">Interface Corner Radius</span><span class="settings-row-km">កម្រិតកោងជ្រុង</span></div><div class="settings-row-desc">Customize the border radius across all cards, sidebars, search bars, and buttons (0px–8px architectural).</div></div><div class="settings-row-control"><div class="settings-slider-wrap"><input type="range" id="borderRadiusSlider" min="0" max="8" value="6" step="1" aria-label="Interface Corner Radius"><span class="settings-slider-badge" id="borderRadiusValue">6px</span></div><div class="settings-choice radius-choice" id="radiusPresetChoice" style="margin-top:8px;"><button type="button" data-radius="0" title="Sharp 90-degree square corners">0px</button><button type="button" data-radius="4" title="Crisp architectural tight corners">4px</button><button type="button" data-radius="6" class="active" title="Refined production standard">6px</button><button type="button" data-radius="8" title="Maximum container card radius">8px</button></div><div class="radius-live-preview" id="radiusLivePreview"><span class="radius-live-label">Live Preview</span><span class="radius-live-badge" id="radiusLiveBadge">6px</span></div></div></div>
       </div>
 
       <div class="settings-section" data-cat-section="immersion">
@@ -1296,42 +1296,41 @@ function initSettingsToggles() {
   const radiusPresetBtns = document.querySelectorAll("#radiusPresetChoice button");
 
   function applyBorderRadius(px, save = true) {
-    px = Math.max(0, Math.min(32, parseInt(px, 10) || 0));
-    document.documentElement.style.setProperty("--radius", px + "px");
-    document.documentElement.style.setProperty("--radius-xs", Math.max(0, px - 6) + "px");
-    document.documentElement.style.setProperty("--radius-sm", Math.max(0, px - 3) + "px");
-    document.documentElement.style.setProperty("--radius-md", px + "px");
-    document.documentElement.style.setProperty("--radius-lg", (px + 3) + "px");
-    document.documentElement.style.setProperty("--radius-xl", (px + 6) + "px");
-    document.documentElement.style.setProperty("--radius-pill", (px === 0 ? "0px" : Math.max(px, 16) + "px"));
-    document.documentElement.style.setProperty("--border-radius", px + "px");
-    document.documentElement.style.setProperty("--app-radius", px + "px");
+    const raw = parseInt(px, 10);
+    const bPx = Math.max(0, Math.min(8, isNaN(raw) ? 6 : raw));
+    const btnPx = Math.min(6, Math.max(0, bPx));
+    const cardPx = Math.min(8, Math.max(btnPx, bPx));
+    const smPx = Math.min(4, Math.max(0, bPx));
+
+    document.documentElement.style.setProperty("--radius", btnPx + "px");
+    document.documentElement.style.setProperty("--radius-xs", smPx + "px");
+    document.documentElement.style.setProperty("--radius-sm", smPx + "px");
+    document.documentElement.style.setProperty("--radius-md", btnPx + "px");
+    document.documentElement.style.setProperty("--radius-lg", cardPx + "px");
+    document.documentElement.style.setProperty("--radius-xl", cardPx + "px");
+    document.documentElement.style.setProperty("--radius-pill", btnPx + "px");
+    document.documentElement.style.setProperty("--border-radius", btnPx + "px");
+    document.documentElement.style.setProperty("--app-radius", cardPx + "px");
 
     const oldSt = document.getElementById("pkCustomBorderRadiusStyle");
-    const extraSharp = px === 0 ? ".toggle-switch, .toggle-switch::after, input[type=\"checkbox\"] { border-radius: 0px !important; }" : "";
+    const extraSharp = bPx === 0 ? ".toggle-switch, .toggle-switch::after, input[type=\"checkbox\"] { border-radius: 0px !important; }" : "";
     const cssText = ":root {" +
-      "--radius: " + px + "px !important;" +
-      "--radius-xs: " + Math.max(0, px - 6) + "px !important;" +
-      "--radius-sm: " + Math.max(0, px - 3) + "px !important;" +
-      "--radius-md: " + px + "px !important;" +
-      "--radius-lg: " + (px + 3) + "px !important;" +
-      "--radius-xl: " + (px + 6) + "px !important;" +
-      "--radius-pill: " + (px === 0 ? "0px" : Math.max(px, 16) + "px") + " !important;" +
-      "--border-radius: " + px + "px !important;" +
-      "--app-radius: " + px + "px !important;" +
+      "--radius: " + btnPx + "px !important;" +
+      "--radius-xs: " + smPx + "px !important;" +
+      "--radius-sm: " + smPx + "px !important;" +
+      "--radius-md: " + btnPx + "px !important;" +
+      "--radius-lg: " + cardPx + "px !important;" +
+      "--radius-xl: " + cardPx + "px !important;" +
+      "--radius-pill: " + btnPx + "px !important;" +
+      "--border-radius: " + btnPx + "px !important;" +
+      "--app-radius: " + cardPx + "px !important;" +
       "}" +
-      "*:not(html):not(body):not(canvas):not(svg):not(path):not(circle):not(line):not(polyline):not(rect):not(polygon):not(defs):not(linearGradient):not(stop):not(.modal-backdrop):not(.modal):not(.custom-wallpaper-layer):not(.custom-wallpaper-dim):not(.horizon):not(.focus-screen-ripple):not(.motes):not(.scanline-overlay):not(.toast-stack):not([class*=\"dot\"]):not([class*=\"avatar\"]):not([class*=\"orb\"]):not([class*=\"circle\"]):not([class*=\"flame\"]):not(.swatch-quick-l):not(.swatch-quick-r):not(.site-lang-toggle-icon):not(.pk-cmb-av) {" +
-      "border-radius: " + px + "px !important;" +
-      "}" +
-      ".lesson-strip-header, .guide-dock-header, .modal-header, [class*=\"-modal-header\"], [class*=\"-dock-header\"], [class*=\"-strip-header\"] {" +
-      "border-radius: " + px + "px " + px + "px 0 0 !important;" +
-      "}" +
-      ".modal-footer, [class*=\"-modal-footer\"], [class*=\"-dock-footer\"] {" +
-      "border-radius: 0 0 " + px + "px " + px + "px !important;" +
-      "}" +
-      "::-webkit-scrollbar-thumb, ::-webkit-scrollbar-track {" +
-      "border-radius: " + px + "px !important;" +
-      "}" +
+      "button, input, select, textarea, .btn, [class*=\"-btn\"], [class*=\"-pill\"], .key, .layout-pill, .layer-pill, .settings-choice button, .tl-char, .lc-char, .stat-pod { border-radius: " + btnPx + "px !important; }" +
+      ".card, [class*=\"-card\"], .modal, [class*=\"-modal\"], [class*=\"-modal-card\"], .panel, [class*=\"-panel\"], .guide-dock, .lesson-strip, .session-bar, .tray, [class*=\"-tray\"] { border-radius: " + cardPx + "px !important; }" +
+      ".lesson-strip-header, .guide-dock-header, .modal-header, [class*=\"-modal-header\"], [class*=\"-dock-header\"], [class*=\"-strip-header\"] { border-radius: " + cardPx + "px " + cardPx + "px 0 0 !important; }" +
+      ".modal-footer, [class*=\"-modal-footer\"], [class*=\"-dock-footer\"] { border-radius: 0 0 " + cardPx + "px " + cardPx + "px !important; }" +
+      "kbd, [class*=\"-badge\"], [class*=\"-tag\"], [class*=\"-chip\"] { border-radius: " + smPx + "px !important; }" +
+      "::-webkit-scrollbar-thumb, ::-webkit-scrollbar-track { border-radius: " + smPx + "px !important; }" +
       extraSharp;
 
     if (oldSt) {
@@ -1351,17 +1350,17 @@ function initSettingsToggles() {
     const badgePreview = document.getElementById("radiusLiveBadge");
     const presets = document.querySelectorAll("#radiusPresetChoice button");
 
-    if (slider && parseInt(slider.value, 10) !== px) slider.value = px;
-    if (badge) badge.textContent = px + "px";
-    if (preview) preview.style.borderRadius = px + "px";
-    if (badgePreview) badgePreview.textContent = px + "px";
+    if (slider && parseInt(slider.value, 10) !== bPx) slider.value = bPx;
+    if (badge) badge.textContent = bPx + "px";
+    if (preview) preview.style.borderRadius = cardPx + "px";
+    if (badgePreview) badgePreview.textContent = bPx + "px";
 
     presets.forEach((b) => {
-      b.classList.toggle("active", parseInt(b.dataset.radius, 10) === px);
+      b.classList.toggle("active", parseInt(b.dataset.radius, 10) === bPx);
     });
 
     if (save) {
-      safeSet(LS.borderRadius, String(px));
+      safeSet(LS.borderRadius, String(bPx));
     }
   }
   window.applyBorderRadius = applyBorderRadius;
@@ -1378,7 +1377,7 @@ function initSettingsToggles() {
     });
   });
 
-  applyBorderRadius(safeGet(LS.borderRadius, "9"), false);
+  applyBorderRadius(safeGet(LS.borderRadius, "6"), false);
 
   function isSafeImageUrl(url) {
     if (!url || typeof url !== "string") return false;
@@ -2083,7 +2082,7 @@ function initSettingsToggles() {
       applyAccent(safeGet(LS.accent, "gold"));
       applyKhmerFont(safeGet(LS.khmerFont, "kantumruy"));
       applyWallpaperBlur(safeGet(LS.wallpaperBlur, "0"));
-      applyBorderRadius(safeGet(LS.borderRadius, "9"), false);
+      applyBorderRadius(safeGet(LS.borderRadius, "6"), false);
       applyHandsOpacity(safeGet(LS.handsOpacity, "44"));
       if (window.PKHandsColor) {
         const res = window.PKHandsColor.applyHandColors();
@@ -2818,7 +2817,7 @@ function initSettingsToggles() {
   function applyStudioPreset(presetName) {
     presetBtns.forEach((b) => b.classList.toggle("active", b.dataset.preset === presetName));
     if (presetName === "default") {
-      applyBorderRadius(9);
+      applyBorderRadius(6);
       applyTheme("dark", true, { resetCustomAccent: true });
       applyCursorColor("theme");
       applyKhmerFont("kantumruy");
@@ -2858,7 +2857,7 @@ function initSettingsToggles() {
       applyShockwave(false);
       applyTargetWpm(75);
     } else if (presetName === "immersion") {
-      applyBorderRadius(9);
+      applyBorderRadius(6);
       applyTheme("temple", true, { resetCustomAccent: true });
       applyCompactKeys(false);
       applyHandsOpacity(90);

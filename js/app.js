@@ -23,10 +23,11 @@
 
 async function loadExternalData(){
   try {
+    const basePrefix = (typeof window !== "undefined" && window.__IS_REI_SUBDIR__) ? "../" : "";
     const [kbRes, lsRes, tcRes] = await Promise.all([
-      fetch("data/keyboard.json").catch(()=>null),
-      fetch("data/lessons.json").catch(()=>null),
-      fetch("data/typing-content.json").catch(()=>null)
+      fetch(basePrefix + "data/keyboard.json").catch(()=>null),
+      fetch(basePrefix + "data/lessons.json").catch(()=>null),
+      fetch(basePrefix + "data/typing-content.json").catch(()=>null)
     ]);
     if(kbRes && kbRes.ok){
       const kbData = await kbRes.json();

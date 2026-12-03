@@ -450,7 +450,7 @@
         <div id="pkTutorialModalCard" class="pk-tutorial-modal-card" style="display:none;" role="dialog" aria-modal="true">
           <div class="pk-tut-modal-header-row">
             <div class="pk-tut-crest-icon">
-              <img src="logo.svg" onerror="if(!this.dataset.tried){this.dataset.tried='1'; this.src='../logo.svg';}" alt="PK Logo">
+              <img src="${(typeof window !== 'undefined' && window.__IS_REI_SUBDIR__) ? '../logo.svg' : 'logo.svg'}" alt="PK Logo">
             </div>
             <div class="pk-tut-lang-segmented" id="pkTutModalLangSeg" role="group" aria-label="Translate tutorial language">
               <button type="button" class="pk-tut-seg-btn active" id="pkTutModalLangEn" data-tut-lang="en">
@@ -1000,7 +1000,7 @@
 
     /* ---- Step 3D: Track Your Progress ---- */
     stepLessonTrackProgress(){
-      const progressEl = document.querySelector('.lesson-progress-bar') || document.getElementById('lessonProgressFill') || document.getElementById('lessonPanel');
+      const progressEl = document.querySelector('#lessonPanel .lesson-progress-bar') || document.querySelector('.lesson-panel .lesson-progress-bar') || document.getElementById('lessonProgressFill') || document.getElementById('lessonPanel');
 
       const onUserTypes = (e) => {
         if(!e.ctrlKey && !e.altKey && !e.metaKey && e.key && e.key.length === 1 && this.currentStepKey === 'lesson-track-progress'){

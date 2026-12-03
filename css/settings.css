@@ -10,24 +10,18 @@
   flex-direction: column;
   padding: 0;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(22, 26, 42, 0.98), rgba(12, 14, 24, 0.99));
-  border: 1px solid rgba(255, 209, 102, 0.22);
-  box-shadow:
-    0 25px 70px -15px rgba(0, 0, 0, 0.85),
-    0 0 35px rgba(255, 209, 102, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  animation: modal-card-spring-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  background: #121214;
+  border: 1px solid #27272a;
+  border-radius: var(--radius, 8px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
   transform-origin: center center;
-  will-change: transform, opacity, box-shadow;
 }
 
 /* Fixed Header */
 .settings-header-wrap {
-  padding: 20px 24px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(14, 17, 30, 0.85);
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid #27272a;
+  background: #121214;
   flex-shrink: 0;
 }
 
@@ -36,7 +30,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .settings-title-group {
@@ -46,65 +40,57 @@
 }
 
 .settings-icon-badge {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius, 9px);
-  background: linear-gradient(135deg, rgba(255, 209, 102, 0.2), rgba(255, 157, 46, 0.1));
-  border: 1px solid rgba(255, 209, 102, 0.35);
-  color: var(--gold-bright);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm, 6px);
+  background: #18181b;
+  border: 1px solid #27272a;
+  color: #f59e0b;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 15px rgba(255, 209, 102, 0.15);
-  animation: settings-badge-spin 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes settings-badge-spin {
-  0% { transform: rotate(-120deg) scale(0.5); opacity: 0; }
-  65% { transform: rotate(15deg) scale(1.1); }
-  100% { transform: rotate(0deg) scale(1); opacity: 1; }
+  box-shadow: none;
 }
 
 .settings-title-group h2 {
-  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fafafa;
   margin: 0;
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
 }
 
 .settings-title-group h2 .km-sub {
   font-family: 'Kantumruy Pro', sans-serif;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 500;
-  color: var(--gold-bright);
-  opacity: 0.9;
+  color: #a1a1aa;
 }
 
 .settings-count-pill {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.65rem;
   font-weight: 600;
-  padding: 3px 9px;
-  border-radius: var(--radius, 9px);
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  color: #38bdf8;
-  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm, 6px);
+  background: #18181b;
+  border: 1px solid #27272a;
+  color: #a1a1aa;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 /* Search Bar & Preset Toolbar */
 .settings-tools-row {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: center;
   flex-wrap: wrap;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .settings-search-box {
@@ -118,26 +104,26 @@
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #64748b;
+  color: #71717a;
   pointer-events: none;
 }
 
 .settings-search-input {
   width: 100%;
-  padding: 9px 34px 9px 36px;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius, 9px);
-  color: #f8fafc;
-  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  padding: 8px 32px 8px 34px;
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: var(--radius-sm, 6px);
+  color: #fafafa;
+  font-family: var(--font-sans);
   font-size: 0.82rem;
   outline: none;
-  transition: all 0.2s ease;
+  transition: border-color 0.15s ease;
 }
 
 .settings-search-input:focus {
-  border-color: var(--gold-bright);
-  background: rgba(0, 0, 0, 0.55);
+  border-color: #3f3f46;
+  background: #18181b;
   box-shadow: 0 0 16px rgba(255, 209, 102, 0.2);
 }
 
@@ -153,7 +139,7 @@
   padding: 2px 6px;
   font-size: 1rem;
   line-height: 1;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
 }
 .settings-search-clear:hover { color: #fff; }
 
@@ -177,7 +163,7 @@
   font-size: 0.68rem;
   font-weight: 600;
   padding: 6px 11px;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #cbd5e1;
@@ -226,7 +212,7 @@
   flex-shrink: 0;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   color: var(--gold-bright, #ffd166);
   cursor: pointer;
   transition: all 0.15s ease;
@@ -272,8 +258,8 @@
 }
 
 .settings-tabs-scroll::-webkit-scrollbar { height: 5px; }
-.settings-tabs-scroll::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); border-radius: var(--radius, 9px); }
-.settings-tabs-scroll::-webkit-scrollbar-thumb { background: rgba(255, 209, 102, 0.35); border-radius: var(--radius, 9px); }
+.settings-tabs-scroll::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); border-radius: var(--radius, 6px); }
+.settings-tabs-scroll::-webkit-scrollbar-thumb { background: rgba(255, 209, 102, 0.35); border-radius: var(--radius, 6px); }
 .settings-tabs-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255, 209, 102, 0.6); }
 
 .settings-cat-tab {
@@ -281,7 +267,7 @@
   align-items: center;
   gap: 6px;
   padding: 7px 14px;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   background: transparent;
   border: 1px solid transparent;
   color: #94a3b8;
@@ -315,7 +301,7 @@
 }
 
 .settings-body-scroll::-webkit-scrollbar { width: 6px; }
-.settings-body-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: var(--radius, 9px); }
+.settings-body-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: var(--radius, 6px); }
 
 /* Category Section */
 .settings-section {
@@ -489,7 +475,7 @@ html[class*="theme-"] .settings-row-name.settings-danger-label {
   appearance: none;
   width: 110px;
   height: 6px;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   background: rgba(255, 255, 255, 0.15);
   outline: none;
   cursor: pointer;
@@ -541,7 +527,7 @@ html[class*="theme-"] .settings-row-name.settings-danger-label {
   font-size: 0.75rem;
   font-weight: 600;
   padding: 8px 14px;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   background: rgba(0, 0, 0, 0.38);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #cbd5e1;
@@ -655,7 +641,7 @@ html[class*="theme-"] .settings-row-name.settings-danger-label {
   width: 100%;
   justify-content: flex-start;
   padding: 10px 14px;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   font-size: 0.78rem;
   font-weight: 600;
   gap: 10px;
@@ -1023,7 +1009,7 @@ html.theme-sepia #themeChoice button[data-theme="sepia"] {
   font-size: 0.72rem;
   font-weight: 600;
   padding: 6px 12px;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #e2e8f0;
@@ -1104,7 +1090,7 @@ html.theme-sepia #themeChoice button[data-theme="sepia"] {
   font-size: 0.7rem;
   font-weight: 600;
   padding: 7px 14px;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #cbd5e1;
@@ -1123,7 +1109,7 @@ html.theme-sepia #themeChoice button[data-theme="sepia"] {
   font-size: 0.7rem;
   font-weight: 700;
   padding: 7px 16px;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   background: linear-gradient(135deg, var(--gold-bright), var(--gold));
   border: 1px solid var(--gold-bright);
   color: var(--accent-ink, #241405);
@@ -2958,7 +2944,7 @@ html.theme-sepia .hand-color-swatch-duo span {
   gap: 6px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   padding: 3px 8px;
 }
 .color-input-wrap input[type="color"] {
@@ -3052,7 +3038,7 @@ html.theme-sepia #accentChoice button.active {
   margin-top: 8px;
   background: rgba(14, 18, 30, 0.75);
   border: 1px solid rgba(255, 209, 102, 0.3);
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   max-width: fit-content;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -3065,7 +3051,7 @@ html.theme-sepia #accentChoice button.active {
 .active-wallpaper-thumb {
   width: 34px;
   height: 24px;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   background-size: cover;
   background-position: center;
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -3129,7 +3115,7 @@ html.theme-sepia #accentChoice button.active {
   max-width: 760px;
   max-height: 90vh;
   overflow-y: auto;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   background: linear-gradient(180deg, #0e1220 0%, #080a12 100%);
   border: 1px solid rgba(255, 209, 102, 0.3);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(255, 209, 102, 0.08);
@@ -3149,7 +3135,7 @@ html.theme-sepia #accentChoice button.active {
 .wallpaper-modal-icon-badge {
   width: 38px;
   height: 38px;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   background: rgba(255, 209, 102, 0.12);
   border: 1px solid rgba(255, 209, 102, 0.3);
   color: var(--gold-bright, #ffd166);
@@ -3196,7 +3182,7 @@ html.theme-sepia #accentChoice button.active {
   align-items: center;
   background: rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   padding: 4px 8px;
   transition: all 0.2s ease;
 }
@@ -3236,7 +3222,7 @@ html.theme-sepia #accentChoice button.active {
   color: var(--ink-dim, #d9c6a3);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   cursor: pointer;
   transition: all 0.18s ease;
 }
@@ -3256,7 +3242,7 @@ html.theme-sepia #accentChoice button.active {
   color: var(--accent-ink, #241405);
   background: linear-gradient(135deg, var(--gold-bright, #ffd166), var(--gold, #ff9d2e));
   border: 1px solid var(--gold-bright, #ffd166);
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   cursor: pointer;
   box-shadow: 0 2px 10px var(--accent-glow, rgba(255, 157, 46, 0.35));
   transition: all 0.2s ease;
@@ -3284,7 +3270,7 @@ html.theme-sepia #accentChoice button.active {
   max-height: 290px;
   background: #080b14;
   border: 1px solid rgba(255, 209, 102, 0.28);
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   overflow: hidden;
   box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8), 0 8px 24px rgba(0, 0, 0, 0.5);
   display: flex;
@@ -3333,7 +3319,7 @@ html.theme-sepia #accentChoice button.active {
   color: var(--gold-bright, #ffd166);
   background: rgba(14, 18, 30, 0.75);
   border: 1px solid rgba(255, 209, 102, 0.3);
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   backdrop-filter: blur(6px);
 }
 .wp-hud-dot {
@@ -3350,12 +3336,12 @@ html.theme-sepia #accentChoice button.active {
   padding: 2px 7px;
   background: rgba(0, 0, 0, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
 }
 .wp-hud-prompt-box {
   background: rgba(10, 14, 26, 0.82);
   border: 1px solid rgba(255, 209, 102, 0.28);
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   padding: 6px 12px;
   font-size: 0.82rem;
   font-family: var(--font-khmer, sans-serif);
@@ -3401,7 +3387,7 @@ html.theme-sepia #accentChoice button.active {
   color: rgba(255, 255, 255, 0.7);
   background: rgba(22, 28, 46, 0.7);
   border: 0.8px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
 }
 .wp-kbd-k.wp-kbd-w { min-width: 26px; font-size: 0.48rem; }
 .wp-kbd-k.wp-kbd-w2 { min-width: 22px; font-size: 0.48rem; }
@@ -3424,7 +3410,7 @@ html.theme-sepia #accentChoice button.active {
   font-family: var(--font-mono, monospace);
   font-size: 0.65rem;
   font-weight: 600;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   background: rgba(10, 14, 24, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--ink-dim, #d9c6a3);
@@ -3456,7 +3442,7 @@ html.theme-sepia #accentChoice button.active {
   gap: 12px;
   background: rgba(14, 19, 34, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   padding: 8px 12px;
   flex-wrap: wrap;
 }
@@ -3494,7 +3480,7 @@ html.theme-sepia #accentChoice button.active {
   color: var(--gold-bright, #ffd166);
   min-width: 34px;
   text-align: right;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
 }
 .wallpaper-tune-reset-btn {
   display: inline-flex;
@@ -3507,7 +3493,7 @@ html.theme-sepia #accentChoice button.active {
   color: var(--ink-dim, #d9c6a3);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   cursor: pointer;
   transition: all 0.18s ease;
 }
@@ -3553,7 +3539,7 @@ html.theme-sepia #accentChoice button.active {
   position: relative;
   background: rgba(14, 18, 30, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   padding: 5px;
   cursor: pointer;
   display: flex;
@@ -3592,7 +3578,7 @@ html.theme-sepia #accentChoice button.active {
 .wallpaper-gallery-thumb {
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3625,7 +3611,7 @@ html.theme-sepia #accentChoice button.active {
   font-weight: 700;
   color: var(--gold-bright, #ffd166);
   padding: 1px 6px;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   letter-spacing: 0.02em;
   pointer-events: none;
 }
@@ -3732,7 +3718,7 @@ html.theme-sepia #accentChoice button.active {
 .hand-custom-color-pickers {
   background: var(--panel-strong, rgba(0, 0, 0, 0.28));
   border-color: var(--stroke, rgba(255, 255, 255, 0.12));
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
 }
 
 /* Active Wallpaper Chip (accent token aligned) */
@@ -3760,7 +3746,7 @@ html.theme-sepia #accentChoice button.active {
   font-size: 0.82rem;
   font-family: inherit;
   font-weight: 600;
-  border-radius: var(--radius, 9px);
+  border-radius: var(--radius, 6px);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--ink-dim, #cbd5e1);

@@ -15,6 +15,12 @@ temp_user_data/
 js/supabase-env.js
 !.env.example
 
+# Rust / Cargo / WASM / Tauri build artifacts
+target/
+crates/*/target/
+src-tauri/target/
+js/wasm/
+
 # Media generation artifacts
 chronos_synapse_video/
 media/chronos_synapse_video/

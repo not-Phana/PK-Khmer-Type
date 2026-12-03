@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/pk-khmer-core",
+  "crates/pk-khmer-desktop",
+]
+exclude = [
+  "crates/pk-khmer-wasm",
+  "crates/pk-khmer-installer",
+  "src-tauri",
+]
+
+[workspace.package]
+version = "2.4.0"
+edition = "2021"
+authors = ["Phanna Kurosaki"]
+license = "MIT"

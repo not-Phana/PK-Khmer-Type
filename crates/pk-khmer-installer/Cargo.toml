@@ -1,0 +1,11 @@
+[package]
+name = "pk-khmer-installer"
+version = "2.4.0"
+edition = "2021"
+authors = ["Phanna Kurosaki"]
+license = "MIT"
+description = "Self-contained native Rust Windows x64 installer for PK Khmer Type"
+
+[[bin]]
+name = "PK-Khmer-Type-Setup"
+path = "src/main.rs"

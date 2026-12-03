@@ -12,6 +12,11 @@ function buildReiHtml(isSubdir = false) {
     html = html.replace(/src="js\//g, 'src="../js/');
     html = html.replace(/src="data\//g, 'src="../data/');
     html = html.replace(/src="logo\.svg"/g, 'src="../logo.svg"');
+    html = html.replace(/href="logo\.svg"/g, 'href="../logo.svg"');
+    html = html.replace(/href="manifest\.json"/g, 'href="../manifest.json"');
+    html = html.replace(/_m\.href\s*=\s*'manifest\.json'/g, "_m.href = '../manifest.json'");
+    html = html.replace(/register\('\.\/sw\.js'\)/g, "register('../sw.js')");
+    html = html.replace(/href="icon-/g, 'href="../icon-');
     html = html.replace(/href="welcome\.html"/g, 'href="../welcome.html"');
     html = html.replace(/href="dashboard\.html"/g, 'href="../dashboard.html"');
     html = html.replace(/href="Documents\//g, 'href="../Documents/');
@@ -243,7 +248,7 @@ function buildReiHtml(isSubdir = false) {
       padding: 2px 8px 2px 5px;
       background: var(--accent-soft, rgba(255, 209, 102, 0.1));
       border: 1px solid var(--accent-border, rgba(255, 209, 102, 0.28));
-      border-radius: 20px;
+      border-radius: 6px;
       text-decoration: none;
       color: inherit;
       transition: all 0.2s ease;
@@ -334,7 +339,7 @@ function buildReiHtml(isSubdir = false) {
         max-height: calc(100vh - 92px) !important;
         margin: 0 !important;
         z-index: 60 !important;
-        border-radius: 12px !important;
+        border-radius: 8px !important;
         overflow-y: auto !important;
         overflow-x: hidden !important;
         background: var(--glass-surface, var(--stone-1, rgba(14, 18, 36, 0.96))) !important;
@@ -458,7 +463,7 @@ function buildReiHtml(isSubdir = false) {
       opacity: 0.98 !important;
       width: 355px !important;
       max-height: calc(100vh - 92px) !important;
-      border-radius: 12px !important;
+      border-radius: 8px !important;
       background: var(--glass-surface, var(--stone-1, rgba(14, 18, 38, 0.96))) !important;
       border: 1px solid var(--accent-border, var(--line)) !important;
       box-shadow: 0 16px 45px rgba(0, 0, 0, 0.45), 0 0 24px var(--accent-soft, rgba(255, 209, 102, 0.14)) !important;
@@ -501,7 +506,7 @@ function buildReiHtml(isSubdir = false) {
       max-width: 720px;
       background: var(--glass-surface, var(--stone-1, rgba(14, 18, 36, 0.92)));
       border: 1px solid var(--accent-border, var(--line));
-      border-radius: 999px;
+      border-radius: 6px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
       font-size: 0.82rem;
       letter-spacing: 0.02em;
@@ -1104,7 +1109,7 @@ html.theme-sepia .rscc-sub {
       padding: 5px 11px;
       font-size: 0.72rem;
       font-weight: 600;
-      border-radius: 12px;
+      border-radius: 6px;
       background: var(--stone-1, rgba(255, 255, 255, 0.07));
       color: var(--ink);
       border: 1px solid var(--line, rgba(255, 255, 255, 0.12));

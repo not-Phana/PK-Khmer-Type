@@ -456,21 +456,30 @@ Open `http://localhost:5174/` in your browser.
 
 ## Automated Testing & Verification
 
-PK Khmer Type enforces continuous quality standards with zero tolerance for broken curriculum progressions, layout thrashing, or regressions:
+PK Khmer Type enforces continuous quality standards across both the Rust core and frontend runtime with zero tolerance for broken curriculum progressions, layout thrashing, or regressions:
 
 ```bash
-# Run the complete automated test suite (159 test cases across 14 test files)
+# Run the native Rust unit & 276-lesson curriculum integrity suite
+cargo test
+# (or via npm)
+npm run test:rust
+
+# Run the complete JS integration & regression test suite (231 test cases)
 npm test
 
 # Run strict curriculum integrity & progressive length audit (276 lessons)
 npm run validate
 
-# Run the core audit verification suite
-node scripts/verify_audit_fixes.js
+# Build WebAssembly bindings for the web runtime (requires wasm-pack + wasm32 target)
+npm run wasm:build
+
+# Build the native Windows x64 Tauri v2 installer (requires Tauri CLI + NSIS/MSVC)
+npm run tauri:build
 ```
 
 ### Test Suite Highlights
-- **159/159 Unit Tests Passing (100%)**: Validates Unicode NFC decomposition repair, Zero-Width Space compatibility, multi-codepoint NiDA cluster slicing, timer accuracy, monotonic progress merging, hand kinematics, and XSS sanitization.
+- **Rust Core & Curriculum Suite (`cargo test`)**: Validates Khmer Unicode/Coeng (`្`) normalization, compound vowel cluster slicing (`ុំ`, `ុះ`, `ាំ`, `េះ`, `ោះ`), adaptive weakness scoring math, hot-path `TypingSession` cursor state, and all 276 lessons across `english`, `nida`, and `standard`.
+- **231/231 Frontend Tests Passing (`npm test`)**: Validates Unicode NFC decomposition repair, Zero-Width Space compatibility, multi-codepoint NiDA cluster slicing, timer accuracy, monotonic progress merging, hand kinematics, and XSS sanitization.
 - **276/276 Lessons Validated**: Verifies zero broken progression links, zero untaught character introductions, valid 5-stage length curves, and proper modifier key chip assignments.
 - **Strict Zero-Emoji Automated Check**: Scans all source code, assets, and documentation to enforce 100% SVG vector compliance.
 
@@ -479,102 +488,77 @@ node scripts/verify_audit_fixes.js
 ## Project Architecture & File Map
 
 ```text
++-----------------------------------------------------------------------+
+|                        SHARED UI / WEB SHELL                          |
+|   index.html  |  rei/index.html  |  welcome.html  |  dashboard.html   |
+|   css/* (Linear-grade 8-theme design system, strict SVG zero-emoji)   |
++-----------------------------------+-----------------------------------+
+                                    |
+                     js/rust-bridge.js (Runtime Router)
+                  +-----------------+-----------------+
+                  |                                   |
+                  v (GitHub Pages / Web)              v (Desktop App)
+     +------------+------------+         +------------+------------+
+     | crates/pk-khmer-wasm    |         | src-tauri (Tauri v2)    |
+     | wasm-bindgen -> .wasm   |         | WebView2 + #[command]   |
+     +------------+------------+         +------------+------------+
+                  |                                   |
+                  +-----------------+-----------------+
+                                    |
+                                    v
+     +-------------------------------------------------------------+
+     |               crates/pk-khmer-core (Pure Rust)              |
+     |  unicode.rs | adaptive.rs | engine.rs | curriculum.rs       |
+     +-------------------------------------------------------------+
+```
+
+```text
 .
+├── Cargo.toml                      # Rust workspace (pk-khmer-core)
 ├── index.html                      # Main touch-typing studio shell
+├── rei/index.html                  # PK Khmer Type Rei guided tutor
 ├── welcome.html                    # Bilingual interactive welcome experience
 ├── dashboard.html                  # Live mastery telemetry and per-key heatmap
 ├── 404.html                        # GitHub Pages client-side fallback router
 ├── manifest.json                   # Progressive Web App (PWA) manifest
 ├── sw.js                           # Offline service worker cache
 ├── logo.svg                        # Vector brand crest (100% inline SVG)
-├── DESIGN.md                       # Comprehensive design system specification
 │
-├── concepts/                       # Prototyping lab & experimental engines
-│   ├── entropy-engine.html         # Retro DEC VT-220 CRT Terminal (P1/P3/P4 phosphors)
-│   ├── celestial_starlight_pointer # 3D procedural canvas cursor pointer
-│   └── lesson_chassis_redesigns/   # Ergonomic cockpit layout prototypes
+├── crates/
+│   ├── pk-khmer-core/              # Shared pure-Rust typing, Unicode & validator engine
+│   │   ├── src/unicode.rs          # NFC/Coeng normalizer & atomic syllable slicer
+│   │   ├── src/adaptive.rs         # Weakness scoring math & Mulberry32 PRNG
+│   │   ├── src/engine.rs           # Hot-path TypingSession keystroke evaluator
+│   │   └── src/curriculum.rs       # Zero-dep JSON curriculum validator (276 lessons)
+│   └── pk-khmer-wasm/              # wasm-pack / wasm-bindgen target for browser WebAssembly
 │
-├── profile/                        # Author biography and credentials
-│   ├── Phana_Phley_KON_Biography.md# Official curriculum author profile
-│   └── Phana_Phley_KON_Biography.html
+├── src-tauri/                      # Tauri v2 native desktop shell (Windows WebView2)
+│   ├── Cargo.toml                  # Tauri v2 + pk-khmer-core dependencies
+│   ├── tauri.conf.json             # App window & NSIS Windows installer config
+│   └── src/lib.rs                  # Native IPC commands sharing pk-khmer-core
 │
 ├── downloads/                      # Standalone installers & desktop packages
-│   └── KhmerKeyboard-Setup.exe     # Windows x64 offline desktop installer
+│   └── KhmerKeyboard-Setup.exe     # Windows x64 installer (replaced by Tauri build on release)
 │
-├── docs/                           # Exhaustive technical documentation & blueprints
-│   ├── PK-KHMER-TYPE-ULTIMATE-MASTER-PLAN.md  # Definitive 38-section architectural blueprint
-│   ├── khmer_writing_system_reference.md      # Linguistic reference for Khmer abugida
-│   ├── cloud-sync-setup.md                    # Supabase backend configuration guide
-│   └── DESIGN.md                              # Temple-stone dark aesthetic design tokens
+├── docs/                           # Technical documentation & migration guides
+│   ├── RUST_TAURI_MIGRATION.md     # Rust + WASM + Tauri v2 architecture & build guide
+│   ├── PK-KHMER-TYPE-ULTIMATE-MASTER-PLAN.md
+│   ├── khmer_writing_system_reference.md
+│   ├── cloud-sync-setup.md
+│   └── DESIGN.md
 │
-├── Documents/                      # In-app interactive documentation portal
-│   ├── index.html                  # Interactive documentation hub
-│   ├── docs.css                    # Documentation styling
-│   ├── docs.js                     # Documentation controller & search
-│   ├── keycap3d.js                 # Three.js 3D mechanical keycap simulator
-│   └── three.min.js                # Three.js runtime library
-│
-├── css/                            # Modular styling architecture
-│   ├── base.css                    # Design tokens, color palette, typography
-│   ├── keyboard.css                # Keycaps, 3D hand overlays, layer HUDs
-│   ├── typing.css                  # Prompt manuscript, caret animation, error shake
-│   ├── lessons.css                 # Lesson docks, Grandmaster Vault, custom lesson UI
-│   ├── settings.css                # Settings modal and theme toggles
-│   ├── welcome.css                 # Welcome page animations and card layouts
-│   └── responsive.css              # Responsive layout breakpoints (mobile/desktop)
-│
-├── js/                             # Modular JavaScript engine (ES6+ Vanilla)
+├── js/                             # Frontend glue & progressive runtime controllers
+│   ├── rust-bridge.js              # WASM / Tauri v2 IPC bridge with JS fallback
 │   ├── app.js                      # Application initialization and mode router
-│   ├── keyboard.js                 # Layout rendering, zero-reflow keyCoordCache, hand kinematics
-│   ├── typing.js                   # Keystroke engine, WeakMap FX caching, Web Audio synth
-│   ├── lessons.js                  # 276-lesson curriculum runner, debounced active session save
-│   ├── custom-lessons.js           # Custom lesson crafting, storage, and validation engine
-│   ├── adaptive.js                 # Dynamic adaptive practice engine & weakness scoring
-│   ├── test-lab.js                 # Standardized typing test lab & certification awards
-│   ├── achievements.js             # Milestone and mastery badges system
-│   ├── review.js                   # Spaced repetition and weak-key detector
-│   ├── race.js                     # Typing race mode with simulated bot pacers
-│   ├── cursor-inspector.js         # Anchored cursor HUD and phonetic tooltip
-│   ├── quick_guide.js              # Quick Guide dock with mini keyboard telemetry
-│   ├── cloud-sync.js               # Supabase cloud backup and restore integration
-│   ├── auth-provider.js            # User authentication and account cockpit modal
-│   ├── settings.js                 # Theme switcher and user preference manager
-│   ├── statistics.js               # Lifetime analytics and WPM calculations
-│   ├── smooth-cursor.js            # Smooth trailing cursor badge with idle sleep
-│   └── shortcuts.js                # Global keyboard shortcut registry
+│   ├── keyboard.js                 # Layout rendering, keyCoordCache, hand kinematics
+│   ├── typing.js                   # Keystroke engine, FX caching, Web Audio synth
+│   ├── lessons.js                  # 276-lesson curriculum runner
+│   ├── adaptive.js                 # Dynamic adaptive practice UI & session controller
+│   └── ...                         # Custom lessons, race, test-lab, settings, cloud-sync
 │
-├── data/                           # Verified curriculum databases
-│   ├── keyboard.json               # Layout character maps for Standard, NiDA, English
-│   ├── curriculum-data.js          # Pre-bundled 276-lesson runtime payload
-│   └── curriculum/                 # Raw JSON level and exercise definitions
-│       ├── standard/               # Khmer Standard curriculum (96 lessons)
-│       ├── nida/                   # Khmer NiDA curriculum (96 lessons)
-│       └── english/                # English US curriculum (84 lessons)
-│
-├── supabase/                       # Supabase configuration & database migrations
-│   └── migrations/                 # PostgreSQL migrations with Row-Level Security (RLS)
-│
-├── tests/                          # Automated testing suite (14 test files, 159 tests)
-│   ├── browser_global_scope.test.js
-│   ├── cloud_sync.test.js
-│   ├── comprehensive_audit_verification.test.js
-│   ├── custom_lessons.test.js
-│   ├── hand_biomechanics.test.js
-│   ├── hand_hover_inspector_decoupling.test.js
-│   ├── major_evolution_system.test.js
-│   ├── offline_resilience.test.js
-│   ├── performance_optimization_and_dead_code.test.js
-│   ├── phase1_khmer_typing.test.js
-│   ├── round3_audit_fixes.test.js
-│   ├── security_hardening.test.js
-│   ├── targeted_regressions.test.js
-│   └── welcome_page.test.js
-│
-└── scripts/                        # Development & validation automation
-    ├── dev_server.js               # Local static HTTP dev server
-    ├── generate_supabase_config.js # Client-side Supabase environment injector
-    ├── validate_curriculum.js      # Curriculum integrity & prerequisite validator
-    └── verify_audit_fixes.js       # Core regression verification script
+├── data/                           # Verified curriculum databases (standard, nida, english)
+├── tests/                          # 231 Node.js integration tests + Chrome DevTools checks
+└── scripts/                        # Curriculum generator, validator, Rei & standalone bundlers
 ```
 
 ---

@@ -1347,7 +1347,7 @@ function getThemeMatchedColors() {
   } else if (root.classList.contains('theme-glass')) {
     return { l: '#7dd3fc', r: '#38bdf8' };
   }
-  return { l: '#38bdf8', r: '#f472b6' };
+  return { l: '#71717a', r: '#71717a' };
 }
 
 function getThemeActiveGlowHex(fallbackHex) {
@@ -1364,8 +1364,8 @@ const defs = typeof document !== 'undefined' && typeof SVGNS !== 'undefined' ? d
 if(defs) defs.id = 'handsDefs';
 
 function updateHandsGradients(leftHex, rightHex) {
-  const palL = buildHandPalette(leftHex, '#38bdf8');
-  const palR = buildHandPalette(rightHex, '#f472b6');
+  const palL = buildHandPalette(leftHex, '#71717a');
+  const palR = buildHandPalette(rightHex, '#71717a');
   const activeStopL = getThemeActiveGlowHex(palL.light);
   const activeStopR = getThemeActiveGlowHex(palR.light);
   const isLightLike = typeof document !== 'undefined' && document.documentElement &&

@@ -1,0 +1,11 @@
+[package]
+name = "pk-khmer-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Core Rust typing engine, Khmer Unicode/Coeng normalizer, syllable slicer, adaptive scoring, and curriculum validator for PK Khmer Type"
+
+[lib]
+name = "pk_khmer_core"
+path = "src/lib.rs"

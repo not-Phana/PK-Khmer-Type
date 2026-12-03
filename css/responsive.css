@@ -73,7 +73,7 @@
       -webkit-backdrop-filter:blur(12px);
       box-shadow:0 12px 40px rgba(0,0,0,0.5), 0 0 0 1px var(--accent-border, rgba(255,209,102,0.18));
       border-color:var(--accent-border, rgba(255,209,102,0.25));
-      transition:width .28s cubic-bezier(.22,1,.36,1), top .28s ease, bottom .28s ease, max-height .28s ease, box-shadow .28s ease, border-color .28s ease;
+      transition:transform .22s cubic-bezier(.22,1,.36,1), opacity .18s ease, width .22s cubic-bezier(.22,1,.36,1), top .22s ease, bottom .22s ease, max-height .22s ease, border-color .15s ease;
     }
     .lesson-strip.expanded,
     #lessonStrip.expanded{

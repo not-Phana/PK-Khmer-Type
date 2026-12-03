@@ -6,8 +6,12 @@
   "scripts": {
     "dev": "node scripts/generate_supabase_config.js && vite",
     "build": "node scripts/generate_supabase_config.js && node scripts/generate_rei.js && node scripts/bundle_single_file.js",
+    "wasm:build": "wasm-pack build crates/pk-khmer-wasm --target web --out-dir ../../js/wasm",
+    "tauri": "tauri",
+    "tauri:build": "tauri build",
     "pretest": "node scripts/generate_supabase_config.js && node scripts/generate_rei.js && node scripts/bundle_single_file.js",
     "test": "node --test tests/*.test.js",
+    "test:rust": "cargo test",
     "validate": "node scripts/validate_curriculum.js",
     "worker:create": "node scripts/worktree_manager.js create",
     "worker:status": "node scripts/worktree_manager.js status",

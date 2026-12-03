@@ -308,34 +308,40 @@
         document.documentElement.classList.add('pk-mobile-gate-dismissed');
       }
       var br = localStorage.getItem('khmerSettingBorderRadius');
-      var bPx = Math.max(0, Math.min(32, parseInt(br !== null ? br : '9', 10) || 0));
-      document.documentElement.style.setProperty('--radius', bPx + 'px');
-      document.documentElement.style.setProperty('--radius-xs', Math.max(0, bPx - 6) + 'px');
-      document.documentElement.style.setProperty('--radius-sm', Math.max(0, bPx - 3) + 'px');
-      document.documentElement.style.setProperty('--radius-md', bPx + 'px');
-      document.documentElement.style.setProperty('--radius-lg', (bPx + 3) + 'px');
-      document.documentElement.style.setProperty('--radius-xl', (bPx + 6) + 'px');
-      document.documentElement.style.setProperty('--radius-pill', (bPx === 0 ? '0px' : Math.max(bPx, 16) + 'px'));
-      document.documentElement.style.setProperty('--border-radius', bPx + 'px');
-      document.documentElement.style.setProperty('--app-radius', bPx + 'px');
+      var rawPx = parseInt(br !== null ? br : '6', 10);
+      var bPx = Math.max(0, Math.min(8, isNaN(rawPx) ? 6 : rawPx));
+      var btnPx = Math.min(6, Math.max(0, bPx));
+      var cardPx = Math.min(8, Math.max(btnPx, bPx));
+      var smPx = Math.min(4, Math.max(0, bPx));
+      document.documentElement.style.setProperty('--radius', btnPx + 'px');
+      document.documentElement.style.setProperty('--radius-xs', smPx + 'px');
+      document.documentElement.style.setProperty('--radius-sm', smPx + 'px');
+      document.documentElement.style.setProperty('--radius-md', btnPx + 'px');
+      document.documentElement.style.setProperty('--radius-lg', cardPx + 'px');
+      document.documentElement.style.setProperty('--radius-xl', cardPx + 'px');
+      document.documentElement.style.setProperty('--radius-pill', btnPx + 'px');
+      document.documentElement.style.setProperty('--border-radius', btnPx + 'px');
+      document.documentElement.style.setProperty('--app-radius', cardPx + 'px');
       var st = document.createElement('style');
       st.id = 'pkCustomBorderRadiusStyle';
       var extraSharp = bPx === 0 ? '.toggle-switch, .toggle-switch::after, input[type="checkbox"] { border-radius: 0px !important; }' : '';
       st.textContent = ':root{' +
-        '--radius:' + bPx + 'px !important;' +
-        '--radius-xs:' + Math.max(0, bPx - 6) + 'px !important;' +
-        '--radius-sm:' + Math.max(0, bPx - 3) + 'px !important;' +
-        '--radius-md:' + bPx + 'px !important;' +
-        '--radius-lg:' + (bPx + 3) + 'px !important;' +
-        '--radius-xl:' + (bPx + 6) + 'px !important;' +
-        '--radius-pill:' + (bPx === 0 ? '0px' : Math.max(bPx, 16) + 'px') + ' !important;' +
-        '--border-radius:' + bPx + 'px !important;' +
-        '--app-radius:' + bPx + 'px !important;' +
+        '--radius:' + btnPx + 'px !important;' +
+        '--radius-xs:' + smPx + 'px !important;' +
+        '--radius-sm:' + smPx + 'px !important;' +
+        '--radius-md:' + btnPx + 'px !important;' +
+        '--radius-lg:' + cardPx + 'px !important;' +
+        '--radius-xl:' + cardPx + 'px !important;' +
+        '--radius-pill:' + btnPx + 'px !important;' +
+        '--border-radius:' + btnPx + 'px !important;' +
+        '--app-radius:' + cardPx + 'px !important;' +
         '}' +
-        '*:not(html):not(body):not(canvas):not(svg):not(path):not(circle):not(line):not(polyline):not(rect):not(polygon):not(defs):not(linearGradient):not(stop):not(.modal-backdrop):not(.modal):not(.custom-wallpaper-layer):not(.custom-wallpaper-dim):not(.horizon):not(.focus-screen-ripple):not(.motes):not(.scanline-overlay):not(.toast-stack):not([class*="dot"]):not([class*="avatar"]):not([class*="orb"]):not([class*="circle"]):not([class*="flame"]):not(.swatch-quick-l):not(.swatch-quick-r):not(.site-lang-toggle-icon):not(.pk-cmb-av){border-radius:' + bPx + 'px !important;}' +
-        '.lesson-strip-header,.guide-dock-header,.modal-header,[class*="-modal-header"],[class*="-dock-header"],[class*="-strip-header"]{border-radius:' + bPx + 'px ' + bPx + 'px 0 0 !important;}' +
-        '.modal-footer,[class*="-modal-footer"],[class*="-dock-footer"]{border-radius:0 0 ' + bPx + 'px ' + bPx + 'px !important;}' +
-        '::-webkit-scrollbar-thumb,::-webkit-scrollbar-track{border-radius:' + bPx + 'px !important;}' +
+        'button, input, select, textarea, .btn, [class*="-btn"], [class*="-pill"], .key, .layout-pill, .layer-pill, .settings-choice button, .tl-char, .lc-char, .stat-pod { border-radius:' + btnPx + 'px !important; }' +
+        '.card, [class*="-card"], .modal, [class*="-modal"], [class*="-modal-card"], .panel, [class*="-panel"], .guide-dock, .lesson-strip, .session-bar, .tray, [class*="-tray"] { border-radius:' + cardPx + 'px !important; }' +
+        '.lesson-strip-header,.guide-dock-header,.modal-header,[class*="-modal-header"],[class*="-dock-header"],[class*="-strip-header"]{border-radius:' + cardPx + 'px ' + cardPx + 'px 0 0 !important;}' +
+        '.modal-footer,[class*="-modal-footer"],[class*="-dock-footer"]{border-radius:0 0 ' + cardPx + 'px ' + cardPx + 'px !important;}' +
+        'kbd, [class*="-badge"], [class*="-tag"], [class*="-chip"] { border-radius:' + smPx + 'px !important; }' +
+        '::-webkit-scrollbar-thumb,::-webkit-scrollbar-track{border-radius:' + smPx + 'px !important;}' +
         extraSharp;
       document.head.appendChild(st);
     } catch(e){}
@@ -350,6 +356,7 @@
   <script defer src="js/offline-bridge.js?v=99"></script>
   <script defer src="data/curriculum-data.js?v=99"></script>
   <script defer src="data/adaptive-vocab.js?v=99"></script>
+  <script defer src="js/rust-bridge.js?v=99"></script>
   <script defer src="js/typing.js?v=99"></script>
   <script defer src="js/keyboard.js?v=99"></script>
   <script defer src="js/tracker.js?v=99"></script>
@@ -418,7 +425,7 @@
       padding: 2px 8px 2px 5px;
       background: var(--accent-soft, rgba(255, 209, 102, 0.1));
       border: 1px solid var(--accent-border, rgba(255, 209, 102, 0.28));
-      border-radius: 20px;
+      border-radius: 6px;
       text-decoration: none;
       color: inherit;
       transition: all 0.2s ease;
@@ -509,7 +516,7 @@
         max-height: calc(100vh - 92px) !important;
         margin: 0 !important;
         z-index: 60 !important;
-        border-radius: 12px !important;
+        border-radius: 8px !important;
         overflow-y: auto !important;
         overflow-x: hidden !important;
         background: var(--glass-surface, var(--stone-1, rgba(14, 18, 36, 0.96))) !important;
@@ -633,7 +640,7 @@
       opacity: 0.98 !important;
       width: 355px !important;
       max-height: calc(100vh - 92px) !important;
-      border-radius: 12px !important;
+      border-radius: 8px !important;
       background: var(--glass-surface, var(--stone-1, rgba(14, 18, 38, 0.96))) !important;
       border: 1px solid var(--accent-border, var(--line)) !important;
       box-shadow: 0 16px 45px rgba(0, 0, 0, 0.45), 0 0 24px var(--accent-soft, rgba(255, 209, 102, 0.14)) !important;
@@ -676,7 +683,7 @@
       max-width: 720px;
       background: var(--glass-surface, var(--stone-1, rgba(14, 18, 36, 0.92)));
       border: 1px solid var(--accent-border, var(--line));
-      border-radius: 999px;
+      border-radius: 6px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
       font-size: 0.82rem;
       letter-spacing: 0.02em;
@@ -1279,7 +1286,7 @@ html.theme-sepia .rscc-sub {
       padding: 5px 11px;
       font-size: 0.72rem;
       font-weight: 600;
-      border-radius: 12px;
+      border-radius: 6px;
       background: var(--stone-1, rgba(255, 255, 255, 0.07));
       color: var(--ink);
       border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
