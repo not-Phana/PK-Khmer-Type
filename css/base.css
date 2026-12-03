@@ -3639,12 +3639,13 @@ html.theme-glass .layout-pill:not(.active) .layout-pill-kbd {
   html.focus-mode #topTestLabBtn,
   html.focus-mode #settingsOpenBtn,
   html.focus-mode .top-actions-group[aria-label="Curriculum Hubs"],
+  html.focus-mode .top-actions-group[aria-label="Preferences and Account"],
   html.focus-mode .top-actions-divider {
     display: none !important;
   }
 
   html.focus-mode body{
-    padding: 44px 20px 20px !important;
+    padding: 52px 20px 18px !important;
     justify-content: center;
     transition: padding-right 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
   }
@@ -3659,7 +3660,7 @@ html.theme-glass .layout-pill:not(.active) .layout-pill-kbd {
   }
 
   html.focus-mode .layout-strip{
-    margin: 0 0 12px !important;
+    margin: 0 0 8px !important;
     opacity: 0.75;
     transition: opacity .25s ease;
   }
@@ -3669,46 +3670,57 @@ html.theme-glass .layout-pill:not(.active) .layout-pill-kbd {
 
   /* Balanced, comfortable keyboard sizing in Focus Mode */
   html.focus-mode .content{
-    max-width: 1080px !important;
+    max-width: 960px !important;
   }
   html.focus-mode .board-wrap{
-    padding: 16px 20px 14px !important;
-    width: min(94vw, 960px) !important;
-    max-width: min(94vw, 960px) !important;
-    margin: 0 auto 14px auto !important;
+    padding: 13px 18px 11px !important;
+    width: min(92vw, 800px) !important;
+    max-width: min(92vw, 800px) !important;
+    margin: 0 auto 10px auto !important;
     box-sizing: border-box !important;
   }
   html.focus-mode .keyboard{
     width: 100% !important;
     max-width: 100% !important;
-    gap: 7px !important;
-    padding-bottom: 6px !important;
+    gap: 6px !important;
+    padding-bottom: 4px !important;
   }
   html.focus-mode .row{
-    --key-gap: 7px;
-    gap: 7px !important;
+    --key-gap: 6px;
+    gap: 6px !important;
   }
   html.focus-mode .key{
-    height: 56px !important;
-    font-size: 1.12rem !important;
+    height: 48px !important;
+    font-size: 1rem !important;
     border-radius: var(--radius-sm, 6px) !important;
   }
   html.focus-mode .shift-badge{
-    font-size: 0.66rem !important;
-    top: 3px !important;
-    right: 5px !important;
+    font-size: 0.62rem !important;
+    top: 2px !important;
+    right: 4px !important;
   }
   html.focus-mode .board-chassis-bar {
     padding: 2px 6px !important;
-    margin-bottom: 6px !important;
+    margin-bottom: 5px !important;
   }
 
   html.focus-mode .top-actions{
-    top: 12px !important;
-    right: 14px !important;
+    position: fixed !important;
+    top: 10px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: max-content !important;
+    max-width: calc(100vw - 24px) !important;
     gap: 6px !important;
     opacity: 1 !important;
     filter: none !important;
+    z-index: 95 !important;
+  }
+  @media (min-width: 1024px) {
+    html.focus-mode:not(.dock-is-collapsed):not(:has(#lessonStrip.dock-collapsed)) .top-actions{
+      left: calc((100vw - 375px) / 2) !important;
+    }
   }
   html.focus-mode #settingsOpenBtn{
     opacity: 0.65;
@@ -7027,9 +7039,10 @@ html.theme-glass .layout-pill:not(.active) .layout-pill-kbd {
   /* Floating Transparent Glass Focus Shortcut HUD */
   .focus-shortcut-hud {
     position: fixed;
-    top: 22px;
+    bottom: 22px;
+    top: auto;
     left: 50%;
-    transform: translate(-50%, -26px) scale(0.68);
+    transform: translate(-50%, 24px) scale(0.86);
     z-index: 2100;
     pointer-events: none;
     display: flex;

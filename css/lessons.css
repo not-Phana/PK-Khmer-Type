@@ -4194,110 +4194,111 @@ html.focus-mode .lesson-panel:not([hidden]) {
 /* Focus Mode: Balanced, ergonomically scaled lesson panel to align with keyboard width */
 html.focus-mode .lesson-panel {
   width: 100% !important;
-  max-width: min(100%, 780px) !important;
-  margin: 6px auto 10px auto !important;
-  padding: 13px 18px 12px !important;
+  max-width: min(92vw, 760px) !important;
+  margin: 4px auto 8px auto !important;
+  padding: 10px 15px 9px !important;
   transform: none !important;
 }
 html.focus-mode .lesson-top {
-  margin-bottom: 7px !important;
-  padding-bottom: 7px !important;
+  margin-bottom: 5px !important;
+  padding-bottom: 5px !important;
 }
 html.focus-mode .lesson-meta-row {
-  margin: 0 0 7px !important;
+  margin: 0 0 5px !important;
 }
 html.focus-mode .lesson-flow-banner {
-  margin: 0 0 8px !important;
-  padding: 5px 11px 6px !important;
+  margin: 0 0 6px !important;
+  padding: 4px 10px !important;
 }
 html.focus-mode .lesson-newkeys {
-  margin: 0 0 8px !important;
-  padding: 7px 12px !important;
-  gap: 8px 12px !important;
+  margin: 0 0 6px !important;
+  padding: 5px 10px !important;
+  gap: 6px 10px !important;
 }
 html.focus-mode .nk-keycap {
-  min-width: 38px !important;
-  min-height: 36px !important;
-  padding: 3px 8px !important;
-}
-html.focus-mode .nk-keycap .nk-char {
-  font-size: 1.24rem !important;
-}
-html.focus-mode .lesson-progress-bar {
-  height: 5px !important;
-  margin-bottom: 8px !important;
-}
-html.focus-mode .rei-finger-reach-hud {
-  margin: 0 auto 8px !important;
-  padding: 4px 12px !important;
-  font-size: 0.78rem !important;
-}
-html.focus-mode .lesson-char-row {
-  font-size: 1.9rem !important;
-  min-height: 2.42em !important;
-  line-height: 1.8 !important;
-  padding: 7px 15px !important;
-  margin-bottom: 9px !important;
-}
-html.focus-mode .lc-char {
-  min-width: 1.22em !important;
-  min-height: 1.8em !important;
-  line-height: 1.8 !important;
+  min-width: 34px !important;
+  min-height: 32px !important;
   padding: 2px 7px !important;
 }
+html.focus-mode .nk-keycap .nk-char {
+  font-size: 1.12rem !important;
+}
+html.focus-mode .lesson-progress-bar {
+  height: 4px !important;
+  margin-bottom: 6px !important;
+}
+html.focus-mode .rei-finger-reach-hud {
+  margin: 0 auto 6px !important;
+  padding: 3px 10px !important;
+  font-size: 0.74rem !important;
+}
+html.focus-mode .lesson-char-row {
+  font-size: 1.65rem !important;
+  min-height: 2.05em !important;
+  line-height: 1.65 !important;
+  padding: 5px 12px !important;
+  margin-bottom: 6px !important;
+}
+html.focus-mode .lc-char {
+  min-width: 1.15em !important;
+  min-height: 1.58em !important;
+  line-height: 1.58 !important;
+  padding: 2px 6px !important;
+}
 html.focus-mode .lc-space {
-  min-width: 1.22em !important;
-  min-height: 1.8em !important;
-  height: 1.8em !important;
-  font-size: 1.9rem !important;
+  min-width: 1.15em !important;
+  min-height: 1.58em !important;
+  height: 1.58em !important;
+  font-size: 1.65rem !important;
 }
 html.focus-mode .lesson-stats {
-  padding-top: 8px !important;
+  padding-top: 6px !important;
   gap: 6px !important;
 }
 html.focus-mode .stat-pod {
-  padding: 4px 9px !important;
-  gap: 6px !important;
+  padding: 3px 8px !important;
+  gap: 5px !important;
 }
 html.focus-mode .stat-pod-title {
-  font-size: 0.58rem !important;
+  font-size: 0.56rem !important;
 }
 html.focus-mode .stat-pod-num {
-  font-size: 0.84rem !important;
+  font-size: 0.8rem !important;
 }
 html.focus-mode #lessonExitBtn,
 html.focus-mode .lesson-exit-tactical-btn {
-  padding: 5px 11px !important;
-  font-size: 0.66rem !important;
+  padding: 4px 10px !important;
+  font-size: 0.64rem !important;
 }
 
 @media (max-height: 820px) {
   html.focus-mode body {
-    padding: 8px 16px 8px !important;
+    padding-top: 50px !important;
+    padding-bottom: 8px !important;
   }
   html.focus-mode .lesson-panel {
     transform: none !important;
     margin: 2px auto 6px auto !important;
-    padding: 10px 15px 9px !important;
+    padding: 8px 13px 7px !important;
   }
   html.focus-mode .lesson-char-row {
-    font-size: 1.76rem !important;
-    min-height: 2.32em !important;
-    line-height: 1.8 !important;
-    margin-bottom: 7px !important;
+    font-size: 1.52rem !important;
+    min-height: 1.9em !important;
+    line-height: 1.55 !important;
+    margin-bottom: 5px !important;
   }
   html.focus-mode .lc-space {
-    font-size: 1.76rem !important;
+    font-size: 1.52rem !important;
   }
   html.focus-mode .board-wrap {
     transform: none !important;
     transform-origin: center top !important;
-    margin: 0 auto 8px auto !important;
-    padding: 14px 18px 12px !important;
+    margin: 0 auto 6px auto !important;
+    padding: 10px 14px 9px !important;
   }
   html.focus-mode .key {
-    height: 50px !important;
-    font-size: 1.02rem !important;
+    height: 43px !important;
+    font-size: 0.94rem !important;
   }
 }
 
