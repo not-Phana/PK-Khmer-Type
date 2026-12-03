@@ -188,3 +188,9 @@ test('Typing Race 1.10: Bounded scrollable arena, realistic passage budgets, in-
   assert.ok(typingCss.includes('max-height:clamp(124px, 21vh, 178px)'), 'typing.css must bound .race-text height so the keyboard stays visible');
   assert.ok(responsiveCss.includes('.race-panel,') && responsiveCss.includes('calc(100vw - 810px)'), 'responsive.css must clear side docks for .race-panel at >=1540px');
 });
+
+test('Focus Mode 1.11: Keyboard keeps balanced width and height proportions', () => {
+  const baseCss = fs.readFileSync(path.resolve('css/base.css'), 'utf8');
+  assert.ok(baseCss.includes('max-width: min(94vw, 960px) !important;'), 'Focus mode .board-wrap should use a balanced 960px cap');
+  assert.ok(baseCss.includes('height: 56px !important;'), 'Focus mode keys should use a balanced 56px height');
+});

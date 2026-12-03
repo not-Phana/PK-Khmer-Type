@@ -3667,36 +3667,36 @@ html.theme-glass .layout-pill:not(.active) .layout-pill-kbd {
     opacity: 1;
   }
 
-  /* Full-scale, expanded keyboard in Focus Mode */
+  /* Balanced, comfortable keyboard sizing in Focus Mode */
   html.focus-mode .content{
-    max-width: 1360px !important;
+    max-width: 1080px !important;
   }
   html.focus-mode .board-wrap{
-    padding: 18px 22px 16px !important;
-    width: 100% !important;
-    max-width: min(100%, 1260px) !important;
+    padding: 16px 20px 14px !important;
+    width: min(94vw, 960px) !important;
+    max-width: min(94vw, 960px) !important;
     margin: 0 auto 14px auto !important;
     box-sizing: border-box !important;
   }
   html.focus-mode .keyboard{
     width: 100% !important;
     max-width: 100% !important;
-    gap: 8px !important;
-    padding-bottom: 8px !important;
+    gap: 7px !important;
+    padding-bottom: 6px !important;
   }
   html.focus-mode .row{
-    --key-gap: 8px;
-    gap: 8px !important;
+    --key-gap: 7px;
+    gap: 7px !important;
   }
   html.focus-mode .key{
-    height: 64px !important;
-    font-size: 1.24rem !important;
+    height: 56px !important;
+    font-size: 1.12rem !important;
     border-radius: var(--radius-sm, 6px) !important;
   }
   html.focus-mode .shift-badge{
-    font-size: 0.72rem !important;
-    top: 4px !important;
-    right: 6px !important;
+    font-size: 0.66rem !important;
+    top: 3px !important;
+    right: 5px !important;
   }
   html.focus-mode .board-chassis-bar {
     padding: 2px 6px !important;
