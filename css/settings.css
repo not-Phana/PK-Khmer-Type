@@ -43,9 +43,9 @@
   width: 34px;
   height: 34px;
   border-radius: var(--radius-sm, 6px);
-  background: #18181b;
-  border: 1px solid #27272a;
-  color: #f59e0b;
+  background: var(--stone-3, #18181b);
+  border: 1px solid var(--border-subtle, #27272a);
+  color: var(--gold-bright, #f59e0b);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -589,10 +589,10 @@ html[class*="theme-"] .settings-row-name.settings-danger-label {
   --tc-ink: #f8fafc;
 }
 #themeChoice button[data-theme="dark"] {
-  --tc-accent: #38bdf8;
-  --tc-glow: rgba(56, 189, 248, 0.52);
-  --tc-tint: linear-gradient(135deg, rgba(14, 22, 42, 0.92), rgba(56, 189, 248, 0.16));
-  --tc-ink: #f8fafc;
+  --tc-accent: #f59e0b;
+  --tc-glow: rgba(245, 158, 11, 0.48);
+  --tc-tint: linear-gradient(135deg, rgba(20, 20, 24, 0.94), rgba(245, 158, 11, 0.14));
+  --tc-ink: #fafafa;
 }
 #themeChoice button[data-theme="temple"] {
   --tc-accent: #ff9d2e;

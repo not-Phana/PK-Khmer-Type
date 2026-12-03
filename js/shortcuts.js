@@ -238,7 +238,7 @@
       return true;
     }
     if(typeof raceMode !== 'undefined' && raceMode){
-      if(typeof startRace === 'function') startRace();
+      if(typeof startRace === 'function') startRace(true);
       if(typeof showToast === 'function') showToast(pkIcon('reset', 16), 'Race Restarted', 'Race countdown begun.');
       return true;
     }

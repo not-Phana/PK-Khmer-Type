@@ -527,52 +527,117 @@ function raceKeyTable(){
     : (currentLayoutId==='english') ? KEY_BY_ID_EN
     : KEY_BY_ID;
 }
-function raceBuildEntries(difficulty){
+function raceTargetCharBudget(difficulty, length){
+  const lenKey = String(length || (typeof raceLength !== 'undefined' ? raceLength : '30'));
+  const table = {
+    '15':   { easy: 65,  medium: 110, hard: 155, expert: 195, nightmare: 235 },
+    '30':   { easy: 110, medium: 190, hard: 275, expert: 350, nightmare: 425 },
+    '60':   { easy: 190, medium: 340, hard: 490, expert: 620, nightmare: 740 },
+    'text': { easy: 70,  medium: 110, hard: 145, expert: 175, nightmare: 210 }
+  };
+  const row = table[lenKey] || table['30'];
+  return row[difficulty] || row.medium;
+}
+
+function racePickEntriesUpTo(words, table, layoutId, targetChars){
+  const seq = [];
+  if(!Array.isArray(words) || !words.length) return seq;
+  let lastWord = null;
+  let safety = 0;
+  while(seq.length < targetChars && safety < 16){
+    safety++;
+    const pool = shuffled(words);
+    for(let i = 0; i < pool.length && seq.length < targetChars; i++){
+      const w = pool[i];
+      if(!w || (words.length > 1 && w === lastWord)) continue;
+      if(/^[\u17B4-\u17D3\u17DD]/.test(w)) continue;
+      const chunk = seqWords([w], table, layoutId);
+      if(!chunk || !chunk.length) continue;
+      if(seq.length > 0 && seq.length + 1 + chunk.length > targetChars + 8 && seq.length >= Math.round(targetChars * 0.78)){
+        // Stop cleanly at word boundary once we are close to budget
+        return trimTrailingSpaceEntries(seq);
+      }
+      if(seq.length > 0) seq.push(spaceEntry(table));
+      for(let j = 0; j < chunk.length; j++) seq.push(chunk[j]);
+      lastWord = w;
+    }
+  }
+  return trimTrailingSpaceEntries(seq);
+}
+
+function trimTrailingSpaceEntries(seq){
+  while(seq.length && (seq[seq.length - 1].ch === ' ' || seq[seq.length - 1].ch === '\u200B')){
+    seq.pop();
+  }
+  return seq;
+}
+
+function raceBuildEntries(difficulty, length){
   const home = raceHomeRowIds();
   const table = raceKeyTable();
   const bank = currentWordBank();
+  const layoutId = (typeof currentLayoutId !== 'undefined') ? currentLayoutId : 'standard';
+  const targetChars = raceTargetCharBudget(difficulty, length);
+
   if(difficulty === 'easy'){
-    // short words + simple home-row characters
-    const words = seqWords(bank.slice(0, Math.max(3, Math.ceil(bank.length/2))), table);
-    return words.length ? words : seqRandom(entriesFromIds(home,'base',table), 20);
+    const sortedShort = bank.slice().sort((a,b)=> Array.from(a).length - Array.from(b).length);
+    const easyBank = sortedShort.slice(0, Math.max(8, Math.ceil(sortedShort.length * 0.6)));
+    const words = racePickEntriesUpTo(easyBank, table, layoutId, targetChars);
+    return words.length ? words : seqRandom(entriesFromIds(home,'base',table), Math.min(targetChars, 40));
   }
   if(difficulty === 'medium'){
-    const words = seqWords(bank, table);
-    const extra = seqRandom(entriesFromIds(home,'base',table).concat(entriesFromIds(home,'shift',table)), 16);
-    return words.concat(extra);
+    return racePickEntriesUpTo(bank, table, layoutId, targetChars);
   }
   if(difficulty === 'hard'){
+    const richBank = bank.filter(w => Array.from(w).length >= 3);
+    const wordTarget = Math.max(60, Math.round(targetChars * 0.84));
+    const words = racePickEntriesUpTo(richBank.length >= 6 ? richBank : bank, table, layoutId, wordTarget);
     const allBaseShift = Object.keys(table)
       .map(id=> [entriesFromIds([id],'base',table)[0], entriesFromIds([id],'shift',table)[0]])
-      .flat().filter(Boolean);
-    return seqWords(bank, table).concat(seqRandom(allBaseShift, 40));
+      .flat().filter(e => e && e.ch && e.ch.trim());
+    const extraCount = Math.max(0, Math.min(28, Math.round((targetChars - words.length) * 0.65)));
+    if(!extraCount || !allBaseShift.length) return words;
+    if(words.length) words.push(spaceEntry(table));
+    return trimTrailingSpaceEntries(words.concat(seqRandom(allBaseShift, extraCount)));
   }
   if(difficulty === 'expert'){
+    const richBank = bank.filter(w => Array.from(w).length >= 4);
+    const wordTarget = Math.max(70, Math.round(targetChars * 0.8));
+    const words = racePickEntriesUpTo(richBank.length >= 6 ? richBank : bank, table, layoutId, wordTarget);
     const allLayers = ['base','shift','ctrl','altgr'];
     const fullPool = [];
     Object.keys(table).forEach(id=>{
       allLayers.forEach(layer=>{
         const e = entriesFromIds([id], layer, table)[0];
-        if(e) fullPool.push(e);
+        if(e && e.ch && e.ch.trim()) fullPool.push(e);
       });
     });
-    return seqWords(bank, table).concat(seqRandom(fullPool, 60));
+    const extraCount = Math.max(0, Math.min(34, Math.round((targetChars - words.length) * 0.65)));
+    if(!extraCount || !fullPool.length) return words;
+    if(words.length) words.push(spaceEntry(table));
+    return trimTrailingSpaceEntries(words.concat(seqRandom(fullPool, extraCount)));
   }
-  // nightmare — intense sprint across all layers with rich words
+  // nightmare — intense sprint with longest vocabulary + all layers
+  const longBank = bank.filter(w => Array.from(w).length >= 4);
+  const wordTarget = Math.max(80, Math.round(targetChars * 0.78));
+  const words = racePickEntriesUpTo(longBank.length >= 6 ? longBank : bank, table, layoutId, wordTarget);
   const allLayers = ['base','shift','ctrl','altgr'];
   const fullPool = [];
   Object.keys(table).forEach(id=>{
     allLayers.forEach(layer=>{
       const e = entriesFromIds([id], layer, table)[0];
-      if(e) fullPool.push(e);
+      if(e && e.ch && e.ch.trim()) fullPool.push(e);
     });
   });
-  return seqWords(bank, table).concat(seqRandom(fullPool, 90));
+  const extraCount = Math.max(0, Math.min(42, Math.round((targetChars - words.length) * 0.65)));
+  if(!extraCount || !fullPool.length) return words;
+  if(words.length) words.push(spaceEntry(table));
+  return trimTrailingSpaceEntries(words.concat(seqRandom(fullPool, extraCount)));
 }
 
 function raceGenerateText(){
   const table = raceKeyTable();
-  const entries = raceBuildEntries(raceDifficulty);
+  const entries = raceBuildEntries(raceDifficulty, raceLength);
   const m = materialize(entries.length ? entries : seqRandom(entriesFromIds(raceHomeRowIds(),'base',table), 20));
   raceChars = m.chars;
   raceLayers = m.layers;
@@ -631,14 +696,49 @@ if(raceAiOpponentRow){
 }
 
 
+let raceSpanEls = [];
+
+function raceScrollCurrentIntoView(){
+  if(!raceTextEl || !raceSpanEls.length) return;
+  const cur = raceSpanEls[raceIndex];
+  if(!cur || typeof raceTextEl.clientHeight !== 'number' || raceTextEl.clientHeight <= 0) return;
+  const targetTop = Math.max(0, cur.offsetTop - Math.round(raceTextEl.clientHeight * 0.38));
+  if(Math.abs((raceTextEl.scrollTop || 0) - targetTop) > 12){
+    raceTextEl.scrollTop = targetTop;
+  }
+}
+
 function raceRenderText(){
   raceTextEl.innerHTML = '';
+  raceSpanEls = [];
+  const frag = document.createDocumentFragment();
   raceChars.forEach((ch,i)=>{
     const s = document.createElement('span');
     s.className = 'race-char' + (i < raceIndex ? ' correct' : (i === raceIndex ? ' current' : ''));
     s.textContent = ch;
-    raceTextEl.appendChild(s);
+    raceSpanEls.push(s);
+    frag.appendChild(s);
   });
+  raceTextEl.appendChild(frag);
+  raceTextEl.scrollTop = 0;
+  raceScrollCurrentIntoView();
+}
+
+function raceSyncCharClasses(prevIndex){
+  if(!raceTextEl || raceSpanEls.length !== raceChars.length){
+    raceRenderText();
+    return;
+  }
+  const from = Math.max(0, Math.min(prevIndex, raceIndex));
+  const to = Math.min(raceSpanEls.length - 1, Math.max(prevIndex, raceIndex));
+  for(let i = from; i <= to; i++){
+    const span = raceSpanEls[i];
+    if(!span) continue;
+    if(i < raceIndex) span.className = 'race-char correct';
+    else if(i === raceIndex) span.className = 'race-char current';
+    else span.className = 'race-char';
+  }
+  raceScrollCurrentIntoView();
 }
 
 let raceHighlightedModifierKeyId = null;
@@ -689,7 +789,14 @@ function raceUpdateHud(){
   const {accuracy, wpm} = raceCurrentStats();
   raceWpmValEl.textContent = wpm;
   raceAccValEl.textContent = accuracy + '%';
-  raceTimeValEl.textContent = raceElapsedSeconds().toFixed(1) + 's';
+  const elapsed = raceElapsedSeconds();
+  if(raceLength !== 'text'){
+    const limit = parseInt(raceLength, 10) || 30;
+    const shown = raceActive ? Math.max(0, limit - elapsed) : limit;
+    raceTimeValEl.textContent = shown.toFixed(1) + 's';
+  } else {
+    raceTimeValEl.textContent = elapsed.toFixed(1) + 's';
+  }
   raceMistakesValEl.textContent = raceMistakes;
   const pct = raceChars.length ? Math.min(100, Math.round((raceIndex/raceChars.length)*100)) : 0;
   raceTrackFillEl.style.width = pct + '%';
@@ -771,7 +878,11 @@ function raceTick(){
 }
 
 function raceEmberBurst(count){
-  const rect = raceTextEl.getBoundingClientRect();
+  const host = (raceTextEl && raceTextEl.parentElement && raceTextEl.parentElement.classList && raceTextEl.parentElement.classList.contains('race-text-wrap'))
+    ? raceTextEl.parentElement
+    : raceTextEl;
+  if(!host) return;
+  const rect = host.getBoundingClientRect();
   for(let i=0;i<count;i++){
     const e = document.createElement('div');
     e.className = 'race-ember';
@@ -781,13 +892,14 @@ function raceEmberBurst(count){
     e.style.top = y+'px';
     e.style.setProperty('--dx', ((Math.random()-0.5)*24).toFixed(1)+'px');
     e.style.setProperty('--dy', (-(20+Math.random()*24)).toFixed(1)+'px');
-    raceTextEl.appendChild(e);
+    host.appendChild(e);
     setTimeout(()=>{ if(e.parentNode) e.remove(); }, 620);
   }
 }
 
 function raceHandleChar(val, el, stroke){
   if(!raceActive || !val) return;
+  const prevIndex = raceIndex;
   const expected = raceChars[raceIndex];
   let isMatch = (typeof compareTypingSequence === 'function')
     ? compareTypingSequence(val, expected)
@@ -825,7 +937,7 @@ function raceHandleChar(val, el, stroke){
     emberBurst(el, null, raceLastStreakCorrect >= 8 ? 8 : 4, raceLastStreakCorrect >= 8 ? '#ff9d4d' : null);
     runeRing(el);
     if(raceLastStreakCorrect > 0 && raceLastStreakCorrect % 6 === 0) raceEmberBurst(6);
-    raceRenderText();
+    raceSyncCharClasses(prevIndex);
     raceUpdateKeyHighlight();
     raceUpdateHud();
     if(raceIndex >= raceChars.length){
@@ -836,7 +948,9 @@ function raceHandleChar(val, el, stroke){
     raceLastStreakCorrect = 0;
     recordKeystroke(false);
     if(el){ el.classList.add('wrong'); setTimeout(()=> el.classList.remove('wrong'), 300); }
-    const cur = raceTextEl.querySelector('.race-char.current');
+    const cur = (raceSpanEls[raceIndex] && raceSpanEls[raceIndex].parentNode === raceTextEl)
+      ? raceSpanEls[raceIndex]
+      : raceTextEl.querySelector('.race-char.current');
     if(cur){
       cur.classList.add('wrong');
       setTimeout(()=> cur.classList.remove('wrong'), 320);
@@ -907,7 +1021,7 @@ function enterRaceMode(){
   initRaceNameInput();
   raceOpenSetup();
   requestAnimationFrame(()=>{
-    racePanel.scrollIntoView({ behavior:'smooth', block:'center' });
+    racePanel.scrollIntoView({ behavior:'smooth', block:'nearest' });
   });
 }
 
@@ -933,6 +1047,19 @@ function exitRaceMode(){
   setActiveFinger(null);
   const existing = document.querySelector('.race-result-overlay');
   if(existing) existing.remove();
+}
+function stopRace(){
+  exitRaceMode();
+}
+
+if (raceNameInput) {
+  raceNameInput.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      if(typeof raceNameInput.blur === 'function') raceNameInput.blur();
+      startRace(true);
+    }
+  });
 }
 
 if (raceToggle) {
@@ -970,8 +1097,12 @@ function raceRunCountdown(cb){
   }, 700);
 }
 
-function startRace(){
+function startRace(forceRestart){
+  if(forceRestart === true && (raceActive || raceCountingDown)){
+    raceReset();
+  }
   if(raceActive || raceCountingDown) return; // never start multiple race timers
+  if(!raceMode) enterRaceMode();
   if(typeof trialActive !== 'undefined' && trialActive && typeof stopTrial === 'function') stopTrial();
   if(typeof lessonActive !== 'undefined' && lessonActive){
     if(typeof executeLessonExit === 'function') executeLessonExit();
@@ -1028,6 +1159,16 @@ function startRace(){
   raceDifficultyLabelEl.textContent = diffName + lenStr;
   raceRenderText();
   raceUpdateHud();
+  if(racePanel && typeof window !== 'undefined'){
+    requestAnimationFrame(()=>{
+      if(typeof window.scrollTo === 'function' && typeof racePanel.getBoundingClientRect === 'function'){
+        const targetY = Math.max(0, Math.round(racePanel.getBoundingClientRect().top + (window.scrollY || 0) - 64));
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      } else if(typeof racePanel.scrollIntoView === 'function'){
+        racePanel.scrollIntoView({ behavior:'smooth', block:'nearest' });
+      }
+    });
+  }
   raceRunCountdown(()=>{
     raceActive = true;
     raceStartTime = Date.now();
@@ -1057,6 +1198,11 @@ function raceFinish(timedOut){
   cancelAnimationFrame(raceTimerId);
   if(raceCorrectTotal === 0 && raceMistakes === 0){
     raceReset();
+    raceOpenSetup();
+    const isKm = typeof document !== 'undefined' && document.documentElement.classList.contains('site-km-mode');
+    if(typeof showToast === 'function'){
+      showToast(pkIcon('clock', 16), isKm ? 'អស់ពេលហើយ!' : 'Time Expired', isKm ? 'មិនមានអក្សរត្រូវបានវាយទេ។ សាកល្បងម្ដងទៀត!' : 'No keys were typed before time ran out.');
+    }
     return;
   }
   const score = raceScore(wpm, accuracy, raceMistakes);
@@ -1228,6 +1374,7 @@ function applyTypingContentData(data){
 // Window bindings for interoperability, developer console & testing
 window.enterRaceMode = enterRaceMode;
 window.exitRaceMode = exitRaceMode;
+window.stopRace = stopRace;
 window.startRace = startRace;
 window.raceHandleChar = raceHandleChar;
 window.AI_BOTS = AI_BOTS;

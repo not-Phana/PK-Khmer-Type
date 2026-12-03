@@ -153,31 +153,40 @@
           : localStorage.getItem('khmerSettingTheme');
 
         if (savedTheme) {
-          var effTheme = savedTheme;
-          if (effTheme === 'system' && typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-            effTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-          }
-          var themeList = ['light', 'sepia', 'temple', 'moonlight', 'jungle', 'sunset', 'glass'];
-          for (var ti = 0; ti < themeList.length; ti++) {
-            var tn = themeList[ti];
-            setClassFlag(cl, 'theme-' + tn, effTheme === tn);
-          }
-          if (root.dataset) {
-            root.dataset.themeMode = savedTheme;
-            root.dataset.themeEffective = effTheme;
-          }
-          if (root.style) {
-            root.style.colorScheme = (effTheme === 'light' || effTheme === 'sepia') ? 'light' : 'dark';
-          }
-          if (isReiPage && typeof window !== 'undefined' && typeof window.__updateReiThemeUI === 'function') {
-            window.__updateReiThemeUI(effTheme === 'light', effTheme);
-          }
-          if (typeof document !== 'undefined' && typeof document.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
-            try {
-              document.dispatchEvent(new CustomEvent('pk-theme-changed', {
-                detail: { mode: savedTheme, effective: effTheme }
-              }));
-            } catch (evErr) {}
+          if (typeof window !== 'undefined' && typeof window.applyTheme === 'function') {
+            window.applyTheme(savedTheme, false, { skipSave: true });
+          } else {
+            var effTheme = savedTheme;
+            if (effTheme === 'system' && typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+              effTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            var themeList = ['light', 'sepia', 'temple', 'moonlight', 'jungle', 'sunset', 'glass'];
+            for (var ti = 0; ti < themeList.length; ti++) {
+              var tn = themeList[ti];
+              setClassFlag(cl, 'theme-' + tn, effTheme === tn);
+            }
+            if (root.dataset) {
+              root.dataset.themeMode = savedTheme;
+              root.dataset.themeEffective = effTheme;
+            }
+            if (root.style) {
+              root.style.colorScheme = (effTheme === 'light' || effTheme === 'sepia') ? 'light' : 'dark';
+              if (localStorage.getItem('khmerSettingAccentCustom') !== '1') {
+                ['--gold', '--gold-bright', '--accent-ink', '--ink-on-accent', '--accent-glow', '--accent-soft', '--accent-border', '--fx-cyan', '--fx-violet', '--fx-glow-cyan', '--fx-glow-violet', 'accent-color'].forEach(function (prop) {
+                  root.style.removeProperty(prop);
+                });
+              }
+            }
+            if (isReiPage && typeof window !== 'undefined' && typeof window.__updateReiThemeUI === 'function') {
+              window.__updateReiThemeUI(effTheme === 'light', effTheme);
+            }
+            if (typeof document !== 'undefined' && typeof document.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+              try {
+                document.dispatchEvent(new CustomEvent('pk-theme-changed', {
+                  detail: { mode: savedTheme, effective: effTheme }
+                }));
+              } catch (evErr) {}
+            }
           }
         }
 

@@ -17,54 +17,102 @@
     .race-track-fill, .race-toggle-btn{ animation:none !important; transition:none !important; }
   }
 
-  /* Quick Guide Dock - Fixed Obsidian HUD Anchor (Stays firmly in place) */
+  /* Quick Guide Dock - In-flow below 1540px so keys are never covered; fixed Obsidian sidecar on wide screens */
   .guide-dock{
     display:flex;
-    position:fixed;
-    left:14px;
-    top:72px;
-    width:min(320px, calc(100vw - 28px));
-    max-height:calc(100vh - 86px);
-    z-index:90;
-    margin:0;
+    position:relative;
+    left:auto;
+    top:auto;
+    width:min(100%, 760px);
+    max-width:100%;
+    max-height:460px;
+    z-index:20;
+    margin:14px auto;
+    order:45;
     box-sizing:border-box;
     contain:layout style;
     overscroll-behavior:contain;
-    box-shadow:0 24px 60px rgba(0,0,0,0.85), 0 0 0 1px var(--accent-border, rgba(255,209,102,0.22));
+    box-shadow:0 16px 40px rgba(0,0,0,0.65), 0 0 0 1px var(--accent-border, rgba(245,158,11,0.22));
   }
 
-  @media(min-width:1200px){
+  @media(max-width:1539px){
+    .lesson-strip,
+    #lessonStrip{
+      order:40;
+      width:min(100%, 760px);
+      max-width:100%;
+      margin:14px auto;
+    }
+    .pro-tips-banner-card{ order:60; }
+    .hint-wrap, .hint:not(.hint-wrap .hint){ order:70; }
+    .site-footer{ order:80; }
+  }
+
+  @media(min-width:1024px) and (max-width:1539px){
+    .lesson-strip,
+    #lessonStrip{
+      position:relative;
+      right:auto;
+      top:auto;
+      width:min(100%, 760px);
+      max-height:min(520px, 66vh);
+      margin:14px auto;
+    }
+    .lesson-strip .lesson-level-list,
+    #lessonStrip .lesson-level-list{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:8px;
+    }
+    html.is-rei .lesson-strip,
+    html.is-rei #lessonStrip{
+      position:fixed;
+      right:18px;
+      top:90px;
+      bottom:auto;
+      max-height:min(580px, calc(100vh - 130px));
+      width:368px;
+      margin:0;
+      z-index:60;
+      order:0;
+      border-radius: var(--radius, 9px) !important;
+      overflow:hidden !important;
+    }
+    html.is-rei .lesson-strip .lesson-level-list,
+    html.is-rei #lessonStrip .lesson-level-list{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+  }
+
+  @media(min-width:1280px) and (max-width:1539px){
+    html.is-rei:not(.focus-mode) .content{
+      padding-right:390px;
+      box-sizing:border-box;
+    }
+  }
+
+  @media(min-width:1540px){
     .guide-dock{
+      position:fixed;
       left:18px;
       top:88px;
       width:300px;
       max-height:calc(100vh - 108px);
+      margin:0;
+      order:0;
       z-index:60;
       box-shadow:0 20px 50px rgba(0,0,0,0.75), 0 0 0 1px var(--accent-border, rgba(255,209,102,0.14)), 0 0 32px var(--accent-soft, rgba(255,209,102,0.06));
     }
-  }
-
-  @media(max-width:640px){
-    .guide-dock{
-      left:10px;
-      right:10px;
-      width:auto;
-      max-width:none;
-      top:60px;
-      max-height:calc(100vh - 74px);
-      z-index:100;
-    }
-  }
-
-  @media(min-width:1024px){
     .lesson-strip,
     #lessonStrip{
       position:fixed;
       right:18px;
       top:90px;
       bottom:auto;
-      max-height:calc(100vh - 106px);
-      width:360px;
+      max-height:min(580px, calc(100vh - 130px));
+      width:368px;
       margin:0;
       z-index:60;
       border-radius: var(--radius, 9px) !important;
@@ -79,19 +127,22 @@
     #lessonStrip.expanded{
       top:64px;
       bottom:14px;
-      max-height:calc(100vh - 78px);
+      max-height:min(760px, calc(100vh - 88px));
       width:min(660px, calc(100vw - 760px));
       border-radius: var(--radius, 9px) !important;
       overflow:hidden !important;
       box-shadow:0 18px 54px rgba(0,0,0,0.7), 0 0 0 1px var(--accent-border, rgba(255,209,102,0.24));
       border-color:var(--gold-bright, rgba(255,209,102,0.35));
     }
+    .race-panel,
+    .trial-panel{
+      width:min(840px, calc(100vw - 810px));
+    }
     @media(min-width:1600px){
       .lesson-strip.expanded{
         width:700px;
       }
     }
-
   }
 
   @media (max-width: 640px){
@@ -117,7 +168,8 @@
   }
 
   @media (max-width: 640px){
-    .board-wrap{ width:96vw; padding:12px 8px; }
+    .board-wrap{ width:100%; max-width:100%; padding:12px 8px; }
+    .layout-strip, .layer-strip, .session-bar, .board-chassis-bar{ max-width:100%; flex-wrap:wrap; }
     .keyboard{ width:100%; max-width:100%; gap:5px;}
     .manuscript{ width:94vw;}
     .row{ --key-gap:5px; gap:5px;}
@@ -142,6 +194,24 @@
     }
   }
 
+  @media (max-width:1460px) and (min-width:1121px){
+    html:not(.focus-mode) body{
+      padding-top:106px !important;
+    }
+    html:not(.focus-mode) .top-actions{
+      flex-wrap:wrap;
+      justify-content:center;
+      max-width:min(94vw, 960px);
+    }
+    html:not(.focus-mode) .top-actions button,
+    html:not(.focus-mode) .top-actions a.top-action-btn{
+      padding:0 7px;
+      font-size:0.68rem;
+      min-height:26px;
+      height:26px;
+    }
+  }
+
   @media (max-width:1120px) and (min-width:641px){
     html:not(.focus-mode) body{
       padding-top:20px !important;
@@ -151,6 +221,8 @@
       top:auto !important;
       right:auto !important;
       left:auto !important;
+      transform:none !important;
+      flex-wrap:wrap;
       justify-content:center;
       margin:0 auto 20px !important;
       max-width:96vw;
@@ -162,7 +234,7 @@
 
   @media (max-width:640px){
     html:not(.focus-mode) body{
-      padding-top:76px !important;
+      padding:68px 10px 56px !important;
     }
     .top-actions{
       position:absolute !important;

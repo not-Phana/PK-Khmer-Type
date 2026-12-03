@@ -1,0 +1,91 @@
+name: Build and Deploy Desktop App Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-release-desktop:
+    name: Build & Publish Windows Desktop App
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate Public Runtime Config, Rei & Standalone Bundle
+        shell: pwsh
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          node scripts/generate_supabase_config.js
+          node scripts/generate_rei.js
+          node scripts/bundle_single_file.js
+
+      - name: Setup Rust Toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run Rust Tests
+        shell: pwsh
+        run: cargo test
+
+      - name: Build Native Rust Desktop App
+        shell: pwsh
+        run: cargo build --release -p pk-khmer-desktop
+
+      - name: Verify Desktop Binary Health Check
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath ".\target\release\pk-khmer-type.exe" -ArgumentList "--check" -Wait -PassThru -NoNewWindow
+          if ($p.ExitCode -ne 0) {
+            throw "pk-khmer-type.exe --check exited with $($p.ExitCode)"
+          }
+
+      - name: Build Self-Contained Windows Installer
+        shell: pwsh
+        run: |
+          cargo build --manifest-path crates/pk-khmer-installer/Cargo.toml --release
+          $setupSrc = if (Test-Path "crates\pk-khmer-installer\target\release\PK-Khmer-Type-Setup.exe") {
+            "crates\pk-khmer-installer\target\release\PK-Khmer-Type-Setup.exe"
+          } else {
+            "target\release\PK-Khmer-Type-Setup.exe"
+          }
+          New-Item -ItemType Directory -Force -Path "release-artifacts" | Out-Null
+          Copy-Item $setupSrc "release-artifacts\PK-Khmer-Type-Setup.exe" -Force
+          Copy-Item $setupSrc "release-artifacts\KhmerKeyboard-Setup.exe" -Force
+          Copy-Item "target\release\pk-khmer-type.exe" "release-artifacts\pk-khmer-type.exe" -Force
+          Copy-Item "dist\pk-khmer-type-standalone.html" "release-artifacts\pk-khmer-type-standalone.html" -Force
+
+      - name: Upload Desktop Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pk-khmer-type-windows-x64
+          path: release-artifacts/*
+
+      - name: Publish GitHub Release Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.4.0-beta
+          name: PK Khmer Type v2.4.0-beta
+          prerelease: true
+          make_latest: true
+          generate_release_notes: true
+          files: |
+            release-artifacts/PK-Khmer-Type-Setup.exe
+            release-artifacts/KhmerKeyboard-Setup.exe
+            release-artifacts/pk-khmer-type.exe
+            release-artifacts/pk-khmer-type-standalone.html

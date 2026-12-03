@@ -188,10 +188,10 @@
 
   /* lesson: highlight the next key to press with Linear high-contrast spotlight */
   .key.lesson-target{
-    background:#27272a !important;
-    color:#ffffff !important;
-    border:1.5px solid #f59e0b !important;
-    border-bottom:2px solid #f59e0b !important;
+    background:var(--stone-3, #27272a) !important;
+    color:var(--ink, #ffffff) !important;
+    border:1.5px solid var(--gold-bright, #f59e0b) !important;
+    border-bottom:2px solid var(--gold-bright, #f59e0b) !important;
     box-shadow:0 2px 6px rgba(0, 0, 0, 0.5) !important;
     animation:none !important;
     z-index:4;
@@ -443,14 +443,16 @@
     gap: 7px;
     padding: 6px 11px;
     border-radius: var(--radius, 6px);
-    background: rgba(30, 39, 68, 0.7);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: color-mix(in srgb, var(--stone-3, #18181b) 82%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-border, #f59e0b) 34%, var(--stone-edge, #27272a));
+    color: var(--ink-dim, #a1a1aa);
     transition: all .22s cubic-bezier(.16,1,.3,1);
   }
   .toolbar .hands-color-quick-btn:hover {
     transform: translateY(-1.5px);
-    border-color: rgba(244, 114, 182, 0.7);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.35), 0 0 16px rgba(56, 189, 248, 0.3);
+    color: var(--ink, #fafafa);
+    border-color: var(--gold-bright, #f59e0b);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35), 0 0 16px var(--accent-soft, rgba(245, 158, 11, 0.25));
   }
   .toolbar .hands-color-quick-btn .hand-color-swatch-duo {
     display: inline-flex;
@@ -458,8 +460,8 @@
     gap: 4px;
     padding: 2px 5px;
     border-radius: var(--radius, 6px);
-    background: rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--stone-1, #09090b);
+    border: 1px solid var(--stone-edge, rgba(255, 255, 255, 0.1));
   }
   .toolbar .hands-color-quick-btn .hand-color-swatch-duo span {
     width: 9px;
@@ -829,13 +831,13 @@
     width:5px;
     height:5px;
     border-radius:50%;
-    background:#38bdf8;
-    box-shadow:0 0 6px #38bdf8;
+    background:var(--gold-bright, #f59e0b);
+    box-shadow:0 0 6px var(--gold-bright, #f59e0b);
     animation:chassis-ver-glow 2s ease-in-out infinite;
   }
   @keyframes chassis-ver-glow{
     0%, 100%{ opacity:0.75; transform:scale(1); }
-    50%{ opacity:1; transform:scale(1.3); box-shadow:0 0 10px #38bdf8, 0 0 4px #ffffff; }
+    50%{ opacity:1; transform:scale(1.3); box-shadow:0 0 10px var(--gold-bright, #f59e0b), 0 0 4px #ffffff; }
   }
 
   .chassis-actions{
@@ -1984,16 +1986,16 @@
     transition: all 0.18s ease;
   }
   .layer-pill:hover {
-    border-color: #38bdf8 !important;
-    color: #f0f9ff !important;
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.35) !important;
+    border-color: var(--gold-bright, #38bdf8) !important;
+    color: var(--ink, #f0f9ff) !important;
+    box-shadow: 0 0 14px var(--accent-soft, rgba(56, 189, 248, 0.35)) !important;
     transform: translateY(-1px);
   }
   .layer-pill.locked {
-    border-color: #ffd166 !important;
-    background: rgba(255, 209, 102, 0.18) !important;
-    color: #ffd166 !important;
-    box-shadow: 0 0 16px rgba(255, 209, 102, 0.45) !important;
+    border-color: var(--gold-bright, #ffd166) !important;
+    background: var(--accent-soft, rgba(255, 209, 102, 0.18)) !important;
+    color: var(--gold-bright, #ffd166) !important;
+    box-shadow: 0 0 16px var(--accent-glow, rgba(255, 209, 102, 0.45)) !important;
   }
 
   /* Minimal Mode Keyboard Overrides: Zero typing lag, instant response */
@@ -2041,9 +2043,9 @@ html.theme-light .key.lesson-target .space-label {
 }
 html.theme-light .key.lesson-target,
 html.theme-light .key.target {
-  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
-  border: 2px solid #1e40af !important;
-  border-bottom: 4px solid #172554 !important;
+  background: linear-gradient(180deg, var(--gold, #2563eb) 0%, var(--gold-bright, #1d4ed8) 100%) !important;
+  border: 2px solid var(--gold-bright, #1e40af) !important;
+  border-bottom: 4px solid var(--gold-bright, #172554) !important;
 }
 html.theme-sepia .key.lesson-target,
 html.theme-sepia .key.lesson-target .glyph,
@@ -2054,16 +2056,16 @@ html.theme-sepia .key.lesson-target .alt,
 html.theme-sepia .key.lesson-target .code,
 html.theme-sepia .key.lesson-target .space-glyph,
 html.theme-sepia .key.lesson-target .space-label {
-  color: #ffffff !important;
+  color: var(--accent-ink, #ffffff) !important;
   background: transparent !important;
   border-color: rgba(255, 255, 255, 0.45) !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
 }
 html.theme-sepia .key.lesson-target,
 html.theme-sepia .key.target {
-  background: linear-gradient(180deg, #7c3aed 0%, #6d28d9 100%) !important;
-  border: 2px solid #4c1d95 !important;
-  border-bottom: 4px solid #2e1065 !important;
+  background: linear-gradient(180deg, var(--gold, #b45309) 0%, var(--gold-bright, #92400e) 100%) !important;
+  border: 2px solid var(--gold-bright, #78350f) !important;
+  border-bottom: 4px solid var(--gold-bright, #451a03) !important;
 }
 :is(html.theme-light, html.theme-sepia) .key.modifier-target,
 :is(html.theme-light, html.theme-sepia) .key.modifier-target .glyph,

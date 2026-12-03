@@ -388,6 +388,13 @@
   function registerServiceWorker() {
     if (typeof window !== "undefined" && "serviceWorker" in navigator && window.location.protocol !== "file:") {
       window.addEventListener("load", function () {
+        var host = window.location.hostname;
+        if (host === "127.0.0.1" || host === "localhost" || host === "::1") {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            for (var i = 0; i < regs.length; i++) regs[i].unregister();
+          }).catch(function () {});
+          return;
+        }
         var swPath = window.__IS_REI_SUBDIR__ ? "../sw.js" : "sw.js";
         navigator.serviceWorker.register(swPath).then(function (_reg) {
           // SW registered successfully

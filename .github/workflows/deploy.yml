@@ -49,6 +49,12 @@ jobs:
         run: |
           node scripts/validate_curriculum.js
 
+      - name: Setup Rust Toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run Rust Core & Desktop Tests
+        run: cargo test
+
       - name: Run Complete Test Suite
         run: |
           npm test
@@ -99,6 +105,7 @@ jobs:
           [ -d dist ] && cp -r dist _site/
           [ -d concepts ] && cp -r concepts _site/
           [ -d profile ] && cp -r profile _site/
+          [ -d downloads ] && cp -r downloads _site/
 
           # Copy optional documentation if present
           [ -f README.md ] && cp README.md _site/

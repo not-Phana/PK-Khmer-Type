@@ -282,15 +282,47 @@
       }
       var validThemeClasses = ['light', 'sepia', 'temple', 'moonlight', 'jungle', 'sunset', 'glass'];
       var rootEl = document.documentElement;
+      for (var vti = 0; vti < validThemeClasses.length; vti++) {
+        rootEl.classList.remove('theme-' + validThemeClasses[vti]);
+      }
       if (effTheme === 'light') {
         document.documentElement.classList.add('theme-light');
       } else if (validThemeClasses.indexOf(effTheme) !== -1) {
         rootEl.classList.add('theme-' + effTheme);
       }
+      rootEl.dataset.themeMode = savedThemeMode || 'dark';
+      rootEl.dataset.themeEffective = effTheme;
       rootEl.style.colorScheme = (effTheme === 'light' || effTheme === 'sepia') ? 'light' : 'dark';
       var themeMetaMap = { dark: '#0a0d16', light: '#f8fafc', sepia: '#f5efe6', temple: '#0c0910', moonlight: '#050a18', jungle: '#07140f', sunset: '#170a10', glass: '#09111e' };
       var metaTc = document.querySelector('meta[name="theme-color"]');
       if (metaTc && themeMetaMap[effTheme]) metaTc.setAttribute('content', themeMetaMap[effTheme]);
+
+      if (localStorage.getItem('khmerSettingAccentCustom') === '1') {
+        var accKey = localStorage.getItem('khmerSettingAccent') || 'gold';
+        var earlyAccents = {
+          gold: { gold: '#ff9d2e', bright: '#ffd166', ink: '#1a1106', glow: 'rgba(255, 209, 102, 0.42)', soft: 'rgba(255, 209, 102, 0.16)', border: 'rgba(255, 209, 102, 0.36)', light: { gold: '#b45309', bright: '#92400e', ink: '#ffffff', glow: 'rgba(180, 83, 9, 0.24)', soft: 'rgba(180, 83, 9, 0.12)', border: 'rgba(180, 83, 9, 0.38)' } },
+          jade: { gold: '#3f9d6b', bright: '#5fd694', ink: '#061a10', glow: 'rgba(95, 214, 148, 0.42)', soft: 'rgba(95, 214, 148, 0.16)', border: 'rgba(95, 214, 148, 0.36)', light: { gold: '#047857', bright: '#065f46', ink: '#ffffff', glow: 'rgba(4, 120, 87, 0.24)', soft: 'rgba(4, 120, 87, 0.12)', border: 'rgba(4, 120, 87, 0.38)' } },
+          sapphire: { gold: '#14b8a6', bright: '#2dd4a7', ink: '#041e19', glow: 'rgba(45, 212, 167, 0.42)', soft: 'rgba(45, 212, 167, 0.16)', border: 'rgba(45, 212, 167, 0.36)', light: { gold: '#0f766e', bright: '#115e59', ink: '#ffffff', glow: 'rgba(15, 118, 110, 0.24)', soft: 'rgba(15, 118, 110, 0.12)', border: 'rgba(15, 118, 110, 0.38)' } },
+          ruby: { gold: '#be123c', bright: '#fb7185', ink: '#ffffff', glow: 'rgba(251, 113, 133, 0.45)', soft: 'rgba(251, 113, 133, 0.16)', border: 'rgba(251, 113, 133, 0.38)', light: { gold: '#be123c', bright: '#9f1239', ink: '#ffffff', glow: 'rgba(190, 18, 60, 0.24)', soft: 'rgba(190, 18, 60, 0.12)', border: 'rgba(190, 18, 60, 0.38)' } },
+          cyan: { gold: '#38bdf8', bright: '#7dd3fc', ink: '#041628', glow: 'rgba(56, 189, 248, 0.42)', soft: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.36)', light: { gold: '#0369a1', bright: '#075985', ink: '#ffffff', glow: 'rgba(2, 132, 199, 0.24)', soft: 'rgba(2, 132, 199, 0.11)', border: 'rgba(2, 132, 199, 0.38)' } },
+          amethyst: { gold: '#9333ea', bright: '#c084fc', ink: '#ffffff', glow: 'rgba(192, 132, 252, 0.45)', soft: 'rgba(192, 132, 252, 0.16)', border: 'rgba(192, 132, 252, 0.38)', light: { gold: '#7e22ce', bright: '#6b21a8', ink: '#ffffff', glow: 'rgba(126, 34, 206, 0.24)', soft: 'rgba(126, 34, 206, 0.12)', border: 'rgba(126, 34, 206, 0.38)' } }
+        };
+        var ePal = earlyAccents[accKey] || earlyAccents.gold;
+        var eTone = ((effTheme === 'light' || effTheme === 'sepia') && ePal.light) ? ePal.light : ePal;
+        rootEl.setAttribute('data-accent-color', earlyAccents[accKey] ? accKey : 'gold');
+        rootEl.style.setProperty('--gold', eTone.gold);
+        rootEl.style.setProperty('--gold-bright', eTone.bright);
+        rootEl.style.setProperty('--accent-ink', eTone.ink);
+        rootEl.style.setProperty('--ink-on-accent', eTone.ink);
+        rootEl.style.setProperty('--accent-glow', eTone.glow);
+        rootEl.style.setProperty('--accent-soft', eTone.soft);
+        rootEl.style.setProperty('--accent-border', eTone.border);
+        rootEl.style.setProperty('--fx-cyan', eTone.bright);
+        rootEl.style.setProperty('--fx-violet', eTone.gold);
+        rootEl.style.setProperty('--fx-glow-cyan', eTone.glow);
+        rootEl.style.setProperty('--fx-glow-violet', eTone.glow);
+        rootEl.style.accentColor = eTone.gold;
+      }
 
       var p = localStorage.getItem('khmerSettingPerformanceMode');
       var a = localStorage.getItem('khmerSettingAnimationMode');
@@ -5281,6 +5313,13 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
+        var host = window.location.hostname;
+        if (host === '127.0.0.1' || host === 'localhost' || host === '::1') {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            regs.forEach(function (r) { r.unregister(); });
+          }).catch(function () {});
+          return;
+        }
         navigator.serviceWorker.register('./sw.js').then(function (reg) {
           reg.update();
           reg.addEventListener('updatefound', function () {

@@ -942,14 +942,20 @@ function initSettingsToggles() {
   /* ---------- 3. Appearance: Theme, Accent, Font, Text Scale & Wallpaper ---------- */
   const THEME_WAVE_PALETTES = {
     glass:     { color: "#67e8f9", glow: "rgba(103, 232, 249, 0.45)" },
-    dark:      { color: "#38bdf8", glow: "rgba(56, 189, 248, 0.40)" },
+    dark:      { color: "#f59e0b", glow: "rgba(245, 158, 11, 0.44)" },
     temple:    { color: "#ff9d2e", glow: "rgba(255, 157, 46, 0.45)" },
     moonlight: { color: "#60a5fa", glow: "rgba(96, 165, 250, 0.48)" },
     jungle:    { color: "#34d399", glow: "rgba(52, 211, 153, 0.44)" },
     sunset:    { color: "#f472b6", glow: "rgba(244, 114, 182, 0.45)" },
     sepia:     { color: "#e6b88a", glow: "rgba(212, 163, 115, 0.44)" },
     light:     { color: "#38bdf8", glow: "rgba(148, 163, 184, 0.40)" },
-    system:    { color: "#a78bfa", glow: "rgba(167, 139, 250, 0.44)" }
+    system:    { color: "#a78bfa", glow: "rgba(167, 139, 250, 0.44)" },
+    gold:      { color: "#ffd166", glow: "rgba(255, 209, 102, 0.45)" },
+    jade:      { color: "#5fd694", glow: "rgba(95, 214, 148, 0.45)" },
+    sapphire:  { color: "#2dd4a7", glow: "rgba(45, 212, 167, 0.45)" },
+    ruby:      { color: "#fb7185", glow: "rgba(251, 113, 133, 0.45)" },
+    cyan:      { color: "#38bdf8", glow: "rgba(56, 189, 248, 0.45)" },
+    amethyst:  { color: "#c084fc", glow: "rgba(192, 132, 252, 0.45)" }
   };
 
   function spawnChoiceButtonRipple(btn, evt) {
@@ -1092,9 +1098,22 @@ function initSettingsToggles() {
     const root = document.documentElement;
     const eff = effectiveTheme || getEffectiveThemeName();
     const defKey = THEME_DEFAULT_ACCENT[eff] || "gold";
-    ["--gold", "--gold-bright", "--accent-ink", "--ink-on-accent", "--accent-glow", "--accent-soft", "--accent-border"].forEach((prop) => {
+    [
+      "--gold",
+      "--gold-bright",
+      "--accent-ink",
+      "--ink-on-accent",
+      "--accent-glow",
+      "--accent-soft",
+      "--accent-border",
+      "--fx-cyan",
+      "--fx-violet",
+      "--fx-glow-cyan",
+      "--fx-glow-violet"
+    ].forEach((prop) => {
       root.style.removeProperty(prop);
     });
+    root.style.removeProperty("accent-color");
     root.setAttribute("data-accent-color", defKey);
     syncAccentButtonsUI(defKey);
     try {
@@ -1124,6 +1143,11 @@ function initSettingsToggles() {
     root.style.setProperty("--accent-glow", a.glow);
     root.style.setProperty("--accent-soft", a.soft);
     root.style.setProperty("--accent-border", a.border);
+    root.style.setProperty("--fx-cyan", a.bright);
+    root.style.setProperty("--fx-violet", a.gold);
+    root.style.setProperty("--fx-glow-cyan", a.glow);
+    root.style.setProperty("--fx-glow-violet", a.glow);
+    root.style.accentColor = a.gold;
     syncAccentButtonsUI(key);
     if (save) {
       safeSet(LS.accent, key);
@@ -1206,6 +1230,7 @@ function initSettingsToggles() {
   }
   applyTheme(initialTheme, false);
   window.applyTheme = applyTheme;
+  window.applyAccent = applyAccent;
 
   accentButtons.forEach((b) => {
     b.addEventListener("click", (e) => {
