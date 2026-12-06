@@ -41,6 +41,7 @@ jobs:
 
       - name: Prepare Test Environment & Build Artifacts
         run: |
+          node scripts/build_wasm_asm.js
           node scripts/generate_supabase_config.js
           node scripts/generate_rei.js
           node scripts/bundle_single_file.js
@@ -84,6 +85,7 @@ jobs:
 
       - name: Build Rei Tutor and Standalone Single-File Bundle
         run: |
+          node scripts/build_wasm_asm.js
           node scripts/generate_rei.js
           node scripts/bundle_single_file.js
 

@@ -20,6 +20,7 @@ target/
 crates/*/target/
 src-tauri/target/
 js/wasm/
+!js/wasm/pk_khmer_asm.wasm
 
 # Media generation artifacts
 chronos_synapse_video/
