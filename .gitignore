@@ -19,6 +19,8 @@ js/supabase-env.js
 target/
 crates/*/target/
 src-tauri/target/
+native/build/
+asm-cli/build/
 js/wasm/
 !js/wasm/pk_khmer_asm.wasm
 
