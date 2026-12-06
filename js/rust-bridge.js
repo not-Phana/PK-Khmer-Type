@@ -66,6 +66,7 @@
     get backend() {
       if (isTauri()) return 'tauri-v2';
       if (wasmModule) return 'wasm';
+      if (typeof window !== 'undefined' && window.PK_ASM && window.PK_ASM.ready) return 'wasm-bytecode';
       return 'js-fallback';
     },
     isTauri,

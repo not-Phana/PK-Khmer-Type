@@ -1,5 +1,7 @@
 //! Khmer Unicode / Coeng NFC normalization and atomic syllable/unit slicing.
 
+use crate::asm_accel;
+
 /// Compound Khmer vowels treated as single atomic typing units in NiDA & Standard layouts.
 pub const KHMER_COMPOUND_VOWELS: [&str; 5] = [
     "\u{17BB}\u{17C6}", // ុំ
@@ -16,6 +18,9 @@ pub const COENG: char = '\u{17D2}';
 pub fn normalize_input(input: &str) -> String {
     if input.is_empty() {
         return String::new();
+    }
+    if !asm_accel::fast_needs_normalize(input.as_bytes()) {
+        return input.to_string();
     }
 
     let mut s = input.to_string();
@@ -49,7 +54,7 @@ pub fn is_space_equivalent(a: &str, b: &str) -> bool {
 
 /// Compare typed output against an expected unit after normalization and whitespace equivalence.
 pub fn compare_typing_sequence(produced: &str, expected: &str) -> bool {
-    if produced == expected {
+    if asm_accel::fast_bytes_eq(produced.as_bytes(), expected.as_bytes()) {
         return true;
     }
     if produced.is_empty() || expected.is_empty() {

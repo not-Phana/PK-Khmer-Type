@@ -63,11 +63,9 @@ impl Mulberry32 {
     }
 
     pub fn next_f64(&mut self) -> f64 {
-        self.state = self.state.wrapping_add(0x6D2B_79F5);
-        let mut t = self.state;
-        t = (t ^ (t >> 15)).wrapping_mul(t | 1);
-        t ^= t.wrapping_add((t ^ (t >> 7)).wrapping_mul(t | 61));
-        ((t ^ (t >> 14)) as f64) / 4_294_967_296.0
+        let (next_state, out) = crate::asm_accel::fast_mulberry32_step(self.state);
+        self.state = next_state;
+        (out as f64) / 4_294_967_296.0
     }
 }
 

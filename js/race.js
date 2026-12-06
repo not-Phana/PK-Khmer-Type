@@ -778,6 +778,14 @@ function raceElapsedSeconds(){
 
 function raceCurrentStats(){
   const attempts = raceCorrectTotal + raceMistakes;
+  const elapsedMs = Math.max(100, Math.round(raceElapsedSeconds() * 1000));
+  const asm = (typeof window !== 'undefined' && window.PK_ASM) || (typeof global !== 'undefined' && global.PK_ASM);
+  if(asm && asm.ready){
+    return {
+      accuracy: asm.fastAccuracy(raceCorrectTotal, attempts),
+      wpm: asm.fastWpm(raceCorrectTotal, elapsedMs)
+    };
+  }
   const accuracy = attempts > 0 ? Math.min(100, Math.max(0, Math.round((raceCorrectTotal/attempts)*100))) : 100;
   const minutes = Math.max(raceElapsedSeconds()/60, 1/600);
   const rawWpm = (raceCorrectTotal/5)/minutes;

@@ -22,6 +22,10 @@ var KHMER_COMPOUND_MAP = (typeof window !== 'undefined' && window.KHMER_COMPOUND
 function normalizeInput(text){
   if(text === null || text === undefined) return '';
   let str = typeof text === 'string' ? text : String(text);
+  const asm = (typeof window !== 'undefined' && window.PK_ASM) || (typeof global !== 'undefined' && global.PK_ASM);
+  if(asm && asm.ready && !asm.fastNeedsNormalize(str)){
+    return str.normalize('NFC');
+  }
   str = str.replace(/\u17C1\u17B6|\u17B6\u17C1/g, '\u17C4')
            .replace(/\u17C1\u17B8|\u17B8\u17C1/g, '\u17BE')
            .replace(/\u17C6\u17BB/g, '\u17BB\u17C6')

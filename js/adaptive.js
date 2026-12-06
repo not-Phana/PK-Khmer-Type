@@ -117,6 +117,10 @@
 
   /* ---------- Deterministic PRNG (Mulberry32) ---------- */
   function mulberry32(a) {
+    const asm = (typeof window !== 'undefined' && window.PK_ASM) || (typeof global !== 'undefined' && global.PK_ASM);
+    if (asm && asm.ready && typeof asm.mulberry32 === 'function') {
+      return asm.mulberry32(a);
+    }
     return function() {
       let t = a += 0x6D2B79F5;
       t = Math.imul(t ^ (t >>> 15), t | 1);
