@@ -1,5 +1,6 @@
 node_modules/
 dist/
+build/
 _site/
 .vite/
 *.log
@@ -13,6 +14,7 @@ temp_user_data/
 .env.local
 .env.*.local
 js/supabase-env.js
+js/supabase-env.ts
 !.env.example
 
 # Rust / Cargo / WASM / Tauri build artifacts

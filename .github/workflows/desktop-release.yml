@@ -26,15 +26,14 @@ jobs:
         with:
           node-version: 20
 
-      - name: Generate Public Runtime Config, Rei & Standalone Bundle
+      - name: Install Dependencies & Build TypeScript Web Bundle
         shell: pwsh
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
         run: |
-          node scripts/generate_supabase_config.js
-          node scripts/generate_rei.js
-          node scripts/bundle_single_file.js
+          npm ci
+          npm run build
 
       - name: Setup Rust Toolchain
         uses: dtolnay/rust-toolchain@stable

@@ -25,6 +25,7 @@ fn should_skip(rel_slash: &str) -> bool {
         || rel_slash.starts_with("rei/assets/")
         || rel_slash.starts_with("Documents/pk-khmer-type-")
         || rel_slash.ends_with(".py")
+        || rel_slash.ends_with(".ts")
         || rel_slash.ends_with(".md")
     {
         return true;
@@ -58,6 +59,12 @@ fn collect_dir(repo_root: &Path, dir: &Path, out: &mut Vec<(String, PathBuf, &'s
 
 fn build_embedded_assets(repo_root: &Path, out_dir: &Path) {
     let mut files: Vec<(String, PathBuf, &'static str)> = Vec::new();
+    let dist_dir = repo_root.join("dist");
+    let asset_root = if dist_dir.join("index.html").is_file() && dist_dir.join("js").join("app.js").is_file() {
+        dist_dir.as_path()
+    } else {
+        repo_root
+    };
 
     let root_files = [
         "index.html",
@@ -77,16 +84,16 @@ fn build_embedded_assets(repo_root: &Path, out_dir: &Path) {
         "icon-512.png",
     ];
     for name in root_files {
-        let p = repo_root.join(name);
+        let p = asset_root.join(name);
         if p.is_file() {
             files.push((format!("/{name}"), p.clone(), mime_for(&p)));
         }
     }
 
     for sub in ["css", "js", "data", "rei", "launch", "Documents", "assets"] {
-        let dir = repo_root.join(sub);
+        let dir = asset_root.join(sub);
         if dir.is_dir() {
-            collect_dir(repo_root, &dir, &mut files);
+            collect_dir(asset_root, &dir, &mut files);
         }
     }
 

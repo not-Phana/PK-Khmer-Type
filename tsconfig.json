@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "None",
+    "moduleDetection": "legacy",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "rootDir": ".",
+    "outDir": "dist",
+    "types": []
+  },
+  "include": [
+    "types/globals.d.ts",
+    "js/*.ts",
+    "data/*.ts",
+    "Documents/docs.ts",
+    "Documents/keycap3d.ts",
+    "launch/launch.ts",
+    "rei/rei.ts"
+  ]
+}

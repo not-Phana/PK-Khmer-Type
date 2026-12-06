@@ -30,25 +30,25 @@ jobs:
         with:
           node-version: 20
 
-      - name: Validate JavaScript Syntax
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Strict TypeScript Typecheck & Build
         run: |
-          echo "Checking JavaScript files for syntax errors..."
-          for file in js/*.js js/vendor/*.js launch/*.js scripts/*.js tests/*.js; do
+          npm run typecheck
+          npm run build
+
+      - name: Validate Compiled JavaScript Syntax
+        run: |
+          echo "Checking compiled JavaScript files for syntax errors..."
+          for file in dist/js/*.js dist/js/vendor/*.js dist/launch/*.js build/scripts/*.js build/tests/*.js; do
             [ -f "$file" ] && node --check "$file"
           done
-          [ -f sw.js ] && node --check sw.js
-          echo "All core, vendor, config, test, and launch JS files passed syntax validation."
-
-      - name: Prepare Test Environment & Build Artifacts
-        run: |
-          node scripts/build_wasm_asm.js
-          node scripts/generate_supabase_config.js
-          node scripts/generate_rei.js
-          node scripts/bundle_single_file.js
+          [ -f dist/sw.js ] && node --check dist/sw.js
+          echo "All compiled JS outputs passed syntax validation."
 
       - name: Validate Curriculum Integrity
-        run: |
-          node scripts/validate_curriculum.js
+        run: npm run validate
 
       - name: Setup Rust Toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -57,8 +57,7 @@ jobs:
         run: cargo test
 
       - name: Run Complete Test Suite
-        run: |
-          npm test
+        run: npm test
 
   deploy:
     name: Deploy to GitHub Pages
@@ -76,47 +75,34 @@ jobs:
         with:
           node-version: 20
 
-      - name: Generate Public Supabase Runtime Configuration
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build TypeScript Web App & Bundles
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
-        run: |
-          node scripts/generate_supabase_config.js
-
-      - name: Build Rei Tutor and Standalone Single-File Bundle
-        run: |
-          node scripts/build_wasm_asm.js
-          node scripts/generate_rei.js
-          node scripts/bundle_single_file.js
+        run: npm run build
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Build and stage static web assets
+      - name: Stage Built Static Site
         run: |
-          mkdir -p _site
-          # Copy core web application pages, welcome portal, and SEO/AI visibility assets into staging directory
-          cp *.html manifest.json logo.svg robots.txt sitemap.xml llms.txt .nojekyll _site/
-          [ -f rei-logo.svg ] && cp rei-logo.svg _site/
-          [ -f sw.js ] && cp sw.js _site/
-          [ -f BingSiteAuth.xml ] && cp BingSiteAuth.xml _site/
-          cp icon-*.png _site/
-          cp -r css js data Documents docs assets launch _site/
-
-          [ -d rei ] && cp -r rei _site/
-          [ -d dist ] && cp -r dist _site/
-          [ -d concepts ] && cp -r concepts _site/
-          [ -d profile ] && cp -r profile _site/
-          [ -d downloads ] && cp -r downloads _site/
-
-          # Copy optional documentation if present
+          mkdir -p _site _site/dist
+          cp -r dist/* _site/
+          cp dist/pk-khmer-type-standalone.html _site/dist/
+          # Verify welcome.html, css/, js/, Documents/, and downloads/ are staged from dist/
+          for req in welcome.html css js Documents downloads; do
+            test -e "_site/$req"
+          done
+          [ -f dist/.nojekyll ] && cp dist/.nojekyll _site/
           [ -f README.md ] && cp README.md _site/
           if [ -f docs/khmer_writing_system_reference.md ]; then
             cp docs/khmer_writing_system_reference.md _site/
           elif [ -f khmer_writing_system_reference.md ]; then
             cp khmer_writing_system_reference.md _site/
           fi
-
           echo "Staged site contents:"
           ls -la _site/
 
