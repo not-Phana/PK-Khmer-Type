@@ -7,7 +7,7 @@
 
   <p>
     <b>The definitive touch-typing studio for Cambodian Unicode (Standard &amp; NiDA) and English.</b><br />
-    Engineered with pure vanilla web standards, real-time biomechanical 3D hand kinematics, procedural mechanical audio synthesis, and a sub-0.05ms zero-reflow typing engine.
+    Engineered with strict TypeScript and zero-dependency web standards, real-time biomechanical 3D hand kinematics, procedural mechanical audio synthesis, and a sub-0.05ms zero-reflow typing engine.
   </p>
 
   <p>
